@@ -1,0 +1,126 @@
+{
+  "id": "scribosaurus",
+  "order": 30,
+  "brand": "Pix-kit",
+  "image": "assets/catalog/applications/scribosaurus.webp",
+  "url": "https://pix-kit.com/apps/scribosaurus/",
+  "locales": {
+    "fr": {
+      "title": "Scribosaurus",
+      "description": "Écrivez un livre sur Android et exportez un livre numérique EPUB et un PDF prêt à imprimer pour Amazon KDP. Mise en page automatique, formats KDP, créateur de couverture et lecture à voix haute. Sans publicité ni compte.",
+      "url": "https://pix-kit.com/fr/apps/scribosaurus/"
+    },
+    "ja": {
+      "title": "Scribosaurus",
+      "description": "Android で本を書き、電子書籍の EPUB と印刷用 PDF を Amazon KDP 向けに書き出し。自動レイアウト、KDP 判型、表紙エディター、読み上げに対応。広告なし、アカウント不要。",
+      "url": "https://pix-kit.com/ja/apps/scribosaurus/"
+    },
+    "zh-tw": {
+      "title": "Scribosaurus",
+      "description": "在 Android 上寫書，匯出 EPUB 電子書和可直接印刷的 PDF，用於 Amazon KDP。自動排版、KDP 開本、封面編輯器和朗讀功能。無廣告，不需帳號。",
+      "url": "https://pix-kit.com/zh-tw/apps/scribosaurus/"
+    },
+    "nl": {
+      "title": "Scribosaurus",
+      "description": "Schrijf een boek op Android en exporteer een EPUB-e-book en een drukklare PDF voor Amazon KDP. Automatische opmaak, KDP-formaten, omslageditor en voorlezen. Geen advertenties, geen account.",
+      "url": "https://pix-kit.com/nl/apps/scribosaurus/"
+    },
+    "pt-br": {
+      "title": "Scribosaurus",
+      "description": "Escreva um livro no Android e exporte um e-book EPUB e um PDF pronto para impressão para a Amazon KDP. Diagramação automática, formatos da KDP, editor de capas e leitura em voz alta. Sem anúncios e sem conta.",
+      "url": "https://pix-kit.com/pt-br/apps/scribosaurus/"
+    },
+    "zh-cn": {
+      "title": "Scribosaurus",
+      "description": "在 Android 上写书，导出 EPUB 电子书和可直接印刷的 PDF，用于 Amazon KDP。自动排版、KDP 开本、封面编辑器和朗读功能。无广告，无需账户。",
+      "url": "https://pix-kit.com/zh-cn/apps/scribosaurus/"
+    },
+    "pt": {
+      "title": "Scribosaurus",
+      "description": "Escreva um livro no Android e exporte um e-book EPUB e um PDF pronto para impressão para o Amazon KDP. Paginação automática, formatos KDP, editor de capas e leitura em voz alta. Sem anúncios nem conta.",
+      "url": "https://pix-kit.com/pt/apps/scribosaurus/"
+    },
+    "es": {
+      "title": "Scribosaurus",
+      "description": "Escribe un libro en Android y exporta un ebook EPUB y un PDF listo para imprenta para Amazon KDP. Maquetación automática, formatos de KDP, editor de cubiertas y lectura en voz alta. Sin anuncios ni cuenta.",
+      "url": "https://pix-kit.com/es/apps/scribosaurus/"
+    },
+    "de": {
+      "title": "Scribosaurus",
+      "description": "Schreib ein Buch auf Android und exportiere ein EPUB-E-Book und ein druckfertiges PDF für Amazon KDP. Automatischer Satz, KDP-Formate, Cover-Editor und Vorlesefunktion. Ohne Werbung, ohne Konto.",
+      "url": "https://pix-kit.com/de/apps/scribosaurus/"
+    },
+    "tr": {
+      "title": "Scribosaurus",
+      "description": "Android’de kitap yazın; Amazon KDP için EPUB e-kitap ve baskıya hazır PDF dışa aktarın. Otomatik sayfa düzeni, KDP ebatları, kapak düzenleyici ve sesli okuma. Reklam yok, hesap gerekmez.",
+      "url": "https://pix-kit.com/tr/apps/scribosaurus/"
+    },
+    "id": {
+      "title": "Scribosaurus",
+      "description": "Tulis buku di Android dan ekspor e-book EPUB serta PDF siap cetak untuk Amazon KDP. Tata letak otomatis, ukuran KDP, editor sampul, dan pembacaan suara. Tanpa iklan, tanpa akun.",
+      "url": "https://pix-kit.com/id/apps/scribosaurus/"
+    },
+    "pl": {
+      "title": "Scribosaurus",
+      "description": "Napisz książkę na Androidzie i wyeksportuj e-booka EPUB oraz PDF gotowy do druku dla Amazon KDP. Automatyczny skład, formaty KDP, edytor okładek i czytanie na głos. Bez reklam i bez konta.",
+      "url": "https://pix-kit.com/pl/apps/scribosaurus/"
+    },
+    "en": {
+      "title": "Scribosaurus",
+      "description": "Write a book on Android and export an EPUB ebook and a print-ready PDF for Amazon KDP. Automatic layout, KDP trim sizes, cover maker and read-aloud. No ads, no account.",
+      "url": "https://pix-kit.com/apps/scribosaurus/"
+    },
+    "ko": {
+      "title": "Scribosaurus",
+      "description": "Android에서 책을 쓰고 EPUB 전자책과 인쇄용 PDF를 Amazon KDP용으로 내보내세요. 자동 조판, KDP 판형, 표지 편집기, 소리 내어 읽기. 광고도 계정도 없습니다.",
+      "url": "https://pix-kit.com/ko/apps/scribosaurus/"
+    },
+    "it": {
+      "title": "Scribosaurus",
+      "description": "Scrivi un libro su Android ed esporta un ebook EPUB e un PDF pronto per la stampa per Amazon KDP. Impaginazione automatica, formati KDP, editor di copertine e lettura ad alta voce. Niente pubblicità, nessun account.",
+      "url": "https://pix-kit.com/it/apps/scribosaurus/"
+    },
+    "hi": {
+      "title": "Scribosaurus",
+      "description": "Android पर किताब लिखें और Amazon KDP के लिए EPUB ई-बुक और प्रिंट के लिए तैयार PDF एक्सपोर्ट करें। अपने-आप लेआउट, KDP ट्रिम साइज़, कवर एडिटर और पढ़कर सुनाने की सुविधा। न विज्ञापन, न अकाउंट।",
+      "url": "https://pix-kit.com/hi/apps/scribosaurus/"
+    },
+    "ar": {
+      "title": "Scribosaurus",
+      "description": "اكتب كتابًا على Android وصدّر كتابًا إلكترونيًا بصيغة EPUB وملف PDF جاهزًا للطباعة لـ Amazon KDP. تنسيق تلقائي، ومقاسات KDP، ومحرر أغلفة، وقراءة بصوت عالٍ. بلا إعلانات ولا حساب.",
+      "url": "https://pix-kit.com/ar/apps/scribosaurus/"
+    },
+    "ru": {
+      "title": "Scribosaurus",
+      "description": "Напишите книгу на Android и экспортируйте электронную книгу EPUB и готовый к печати PDF для Amazon KDP. Автоматическая вёрстка, форматы KDP, редактор обложек и чтение вслух. Без рекламы и без аккаунта.",
+      "url": "https://pix-kit.com/ru/apps/scribosaurus/"
+    },
+    "uk": {
+      "title": "Scribosaurus",
+      "description": "Напишіть книжку на Android та експортуйте електронну книжку EPUB і готовий до друку PDF для Amazon KDP. Автоматична верстка, формати KDP, редактор обкладинок і читання вголос. Без реклами й без облікового запису.",
+      "url": "https://pix-kit.com/uk/apps/scribosaurus/"
+    }
+  },
+  "availableLanguages": [
+    "en",
+    "fr",
+    "ja",
+    "de",
+    "es",
+    "it",
+    "pt",
+    "pt-BR",
+    "nl",
+    "pl",
+    "ru",
+    "uk",
+    "zh-Hans",
+    "zh-Hant",
+    "ko",
+    "ar",
+    "hi",
+    "id",
+    "tr"
+  ],
+  "publishedAt": "2026-12-13"
+}
