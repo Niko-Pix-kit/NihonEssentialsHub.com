@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.4 - 2026-12-14
+
+- Add an author page for Nicolas Loffredo at `/nicolas-loffredo/` in all 19 site languages:
+  portrait, his own biography (English, French, German, Italian, Japanese, Spanish and
+  Brazilian Portuguese; Portuguese uses the Brazilian text, other languages show the English
+  text marked as English), a link to his Amazon author page, and Book 1 of The Arkarys Anomaly
+  in its seven editions with links to Amazon and to every volume.
+- Describe the page for search engines with `ProfilePage`, `Person`, `BookSeries` and seven
+  `Book` entries, a `profile` Open Graph type and the portrait as share image.
+- Point the "Our authors" navigation entry and the author's name on the home page to the new
+  page, and list its 19 addresses in the sitemap.
+- Cover the page with tests for every locale: copy completeness, title, canonical and
+  alternate links, structured data, language marking of the biography, sitemap and links.
+- Limit the GitHub workflow to building and publishing the pages on `main`: tests and lint run
+  only locally before a push, never on GitHub, and no run starts for work branches.
+
 ## 1.0.3 - 2026-12-14
 
 - New author portrait on the about and team pages (`assets/people/author.webp` and

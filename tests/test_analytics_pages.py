@@ -9,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 I18N = ROOT / 'data/i18n'
-ROUTES = ('', 'about', 'contact', 'privacy', 'team', 'cookie-policy')
+ROUTES = ('', 'about', 'contact', 'privacy', 'team', 'cookie-policy', 'nicolas-loffredo')
 ANALYTICS_COOKIE = '_ga_LHR5R3H8ZP'
 
 

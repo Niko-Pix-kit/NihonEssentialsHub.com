@@ -26,7 +26,22 @@ META = {item['code']: item for item in LOCALES}
 CONTENT = {code: json.loads((ROOT / 'data/i18n' / f'{code}.json').read_text()) for code in META}
 CATALOG = load_catalog(ROOT)
 CATALOG_LABELS = json.loads((ROOT / 'data/catalog/labels.json').read_text(encoding='utf-8'))
-ROUTES = ('/', '/about/', '/contact/', '/privacy/', '/team/', '/cookie-policy/')
+AUTHOR_PAGE = json.loads((ROOT / 'data/author/nicolas-loffredo.json').read_text(encoding='utf-8'))
+AUTHOR_ROUTE = AUTHOR_PAGE['route']
+ROUTES = ('/', '/about/', '/contact/', '/privacy/', '/team/', '/cookie-policy/', AUTHOR_ROUTE)
+
+
+def author_text(lang):
+    """Return the author page copy for a site language.
+
+    Args:
+        lang: Site locale code, such as ``fr`` or ``pt-br``.
+
+    Returns:
+        The English copy overlaid with the locale's own strings, so a missing key falls back
+        to English.
+    """
+    return {**AUTHOR_PAGE['text']['en'], **AUTHOR_PAGE['text'].get(lang, {})}
 
 
 def esc(value):
@@ -70,6 +85,80 @@ def favicon_links(base):
     return result
 
 
+def language_tag(code):
+    """Return the BCP 47 tag of a language code.
+
+    Args:
+        code: Site locale code or bare language code.
+
+    Returns:
+        The locale's tag when the code is a site locale (``pt-br`` gives ``pt-BR``), otherwise
+        the code unchanged.
+    """
+    return META[code]['tag'] if code in META else code
+
+
+def author_editions():
+    """Return the Book 1 editions of the saga in the order shown on the author page.
+
+    Returns:
+        A list of ``(language code, catalog edition)`` pairs.
+    """
+    editions = next(book for book in CATALOG['books'] if book['id'] == AUTHOR_PAGE['series'])['editions']
+    return [(code, editions[code]) for code in AUTHOR_PAGE['editionOrder']]
+
+
+def render_author_page(a, lang, versioned):
+    """Render the main content of the author page.
+
+    Args:
+        a: Author page copy for the page language, from ``author_text``.
+        lang: Site locale code of the page.
+        versioned: Function mapping an asset path to its cache-busted URL.
+
+    Returns:
+        The ``<main>`` element as an HTML string.
+    """
+    bio_lang = a.get('bioLang', lang)
+    bio_attr = f' lang="{esc(language_tag(bio_lang))}"' if language_tag(bio_lang) != language_tag(lang) else ''
+    bio = ''.join(f'<p>{esc(paragraph)}</p>' for paragraph in a['bio'])
+    cards = ''
+    for code, edition in author_editions():
+        image = edition['image'].removeprefix('assets/')
+        title = edition['title']
+        cards += (f'<article class="saga-book" lang="{esc(language_tag(code))}">'
+                  f'<a class="saga-cover" href="{esc(edition["url"])}" target="_blank" rel="noopener noreferrer"><img src="{versioned(image)}" alt="{esc(a["coverAlt"].format(title=title))}" width="334" height="500" loading="lazy" decoding="async"></a>'
+                  f'<p class="saga-language">{esc(AUTHOR_PAGE["languageNames"][code])}</p><h3>{esc(title)}</h3>'
+                  f'<p class="saga-links">{external(edition["url"], a["buy"])}{external(AUTHOR_PAGE["searchUrls"][code], a["allVolumes"])}</p></article>')
+    return f'''<main id="main"><section class="author-hero"><div class="container author-hero-layout"><img class="author-hero-photo" src="{versioned('people/author.webp')}" srcset="{versioned('people/author-360.webp')} 360w, {versioned('people/author.webp')} 600w" sizes="(max-width: 700px) 220px, 300px" alt="{esc(a['alt'])}" width="600" height="592" decoding="async"><div><p class="eyebrow">{esc(a['eyebrow'])}</p><h1>Nicolas Loffredo</h1><p class="lead">{esc(a['lead'])}</p><div class="author-bio"{bio_attr}>{bio}</div>{external(AUTHOR_PAGE['amazonAuthor'], a['storeLink'])}</div></div></section>
+<section class="saga-section" id="arkarys"><div class="container"><div class="section-heading"><p class="eyebrow">{esc(a['sagaLabel'])}</p><h2>{esc(a['sagaTitle'])}</h2><p>{esc(a['sagaText'])}</p></div><h3 class="saga-books-label">{esc(a['booksLabel'])}</h3><div class="saga-grid">{cards}</div></div></section></main>'''
+
+
+def author_schema(a, lang):
+    """Describe the author and his saga as schema.org entities for search engines.
+
+    Args:
+        a: Author page copy for the page language, from ``author_text``.
+        lang: Site locale code of the page.
+
+    Returns:
+        The ``Person``, the ``BookSeries`` and one ``Book`` per Book 1 edition, as JSON-LD
+        dictionaries.
+    """
+    person = {'@type': 'Person', '@id': SITE + '/#author', 'name': AUTHOR_PAGE['name'], 'givenName': 'Nicolas', 'familyName': 'Loffredo',
+              'url': absolute(lang, AUTHOR_ROUTE), 'image': SITE + '/assets/people/author.webp', 'description': ' '.join(a['bio']),
+              'jobTitle': a['eyebrow'], 'worksFor': {'@id': SITE + '/#organization'}, 'sameAs': [AUTHOR_PAGE['amazonAuthor']]}
+    series = {'@type': 'BookSeries', '@id': SITE + '/#arkarys', 'name': AUTHOR_PAGE['seriesNames']['en'],
+              'alternateName': [name for code, name in AUTHOR_PAGE['seriesNames'].items() if code != 'en'],
+              'author': {'@id': SITE + '/#author'}, 'description': a['sagaText'], 'numberOfItems': AUTHOR_PAGE['volumes'],
+              'inLanguage': [language_tag(code) for code in AUTHOR_PAGE['editionOrder']]}
+    books = [{'@type': 'Book', 'name': edition['title'], 'inLanguage': language_tag(code), 'author': {'@id': SITE + '/#author'},
+              'isPartOf': {'@id': SITE + '/#arkarys'}, 'position': 1, 'image': SITE + '/' + edition['image'], 'url': edition['url'],
+              'description': edition['description'], 'publisher': {'@id': SITE + '/#organization'}} for code, edition in author_editions()]
+    series['hasPart'] = [{'@type': 'Book', 'name': book['name'], 'inLanguage': book['inLanguage'], 'url': book['url']} for book in books]
+    return [person, series, *books]
+
+
 def build_page(lang, route):
     c, meta = CONTENT[lang], META[lang]
     bamboom_url = amazon_language_url(BAMBOOM, lang)
@@ -84,10 +173,16 @@ def build_page(lang, route):
     def link(target='/', language=lang):
         return f'{base}{prefix(language)}{target.lstrip("/")}'
 
-    titles = {'/': c['seoTitle'], '/about/': c['aboutLabel'], '/contact/': c['contactLabel'], '/privacy/': c['privacyTitle'], '/team/': c['team']['title'], '/cookie-policy/': c['cookies']['title']}
-    descriptions = {'/': c['description'], '/about/': c['aboutLead'], '/contact/': c['contactText'], '/privacy/': c['privacyContent'][0][1], '/team/': c['team']['subtitle'] + ' ' + c['team']['tagline'], '/cookie-policy/': c['cookies']['intro']}
+    a = author_text(lang)
+    titles = {AUTHOR_ROUTE: a['title'], '/': c['seoTitle'], '/about/': c['aboutLabel'], '/contact/': c['contactLabel'], '/privacy/': c['privacyTitle'], '/team/': c['team']['title'], '/cookie-policy/': c['cookies']['title']}
+    descriptions = {AUTHOR_ROUTE: a['description'], '/': c['description'], '/about/': c['aboutLead'], '/contact/': c['contactText'], '/privacy/': c['privacyContent'][0][1], '/team/': c['team']['subtitle'] + ' ' + c['team']['tagline'], '/cookie-policy/': c['cookies']['intro']}
     page_description = descriptions[route]
-    nav_items = [(link(), c['navHome'], '/'), (link() + '#mission', c['nav'][0], None), (link() + '#brands', c['nav'][1], None), (link() + '#authors', c['navAuthors'], None), (link('/team/'), c['navTeam'], '/team/'), (link('/about/'), c['nav'][2], '/about/'), (link('/contact/'), c['nav'][3], '/contact/')]
+    full_title = titles[route] if route == AUTHOR_ROUTE else titles[route] + ' | Nihon Essentials Hub'
+    if route == AUTHOR_ROUTE:
+        og_image = f'<meta property="og:image" content="{SITE}/assets/people/author.webp"><meta property="og:image:alt" content="{esc(a["alt"])}"><meta property="profile:first_name" content="Nicolas"><meta property="profile:last_name" content="Loffredo">'
+    else:
+        og_image = f'<meta property="og:image" content="{SITE}/assets/brand/neh-social.png"><meta property="og:image:alt" content="Nihon Essentials Hub">'
+    nav_items = [(link(), c['navHome'], '/'), (link() + '#mission', c['nav'][0], None), (link() + '#brands', c['nav'][1], None), (link(AUTHOR_ROUTE), c['navAuthors'], AUTHOR_ROUTE), (link('/team/'), c['navTeam'], '/team/'), (link('/about/'), c['nav'][2], '/about/'), (link('/contact/'), c['nav'][3], '/contact/')]
     nav = ''.join(f'<a href="{esc(href)}"'+(' aria-current="page"' if route == target else '')+f'>{esc(label)}</a>' for href, label, target in nav_items)
     languages = ''.join(f'<a href="{esc(link(route, code))}" lang="{esc(META[code]["tag"])}" data-locale-choice="{code}"'+(' aria-current="page"' if code == lang else '')+f'>{esc(META[code]["name"])}</a>' for code in CONTENT)
     language_menu = f'''<details class="language-picker"><summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a20 20 0 0 1 0 18 20 20 0 0 1 0-18Z"/></svg><span>{esc(meta['name'])}</span><span data-language-mode hidden>{esc(c['languageMode'])}</span><span aria-hidden="true">⌄</span></summary><div class="language-options"><button type="button" data-language-auto hidden>{esc(c['autoLabel'])} ↻</button>{languages}</div></details>'''
@@ -96,10 +191,10 @@ def build_page(lang, route):
     head = f'''<!doctype html>
 <html lang="{esc(meta['tag'])}" dir="{meta.get('dir', 'ltr')}" data-locale="{lang}" data-route="{route}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(titles[route])} | Nihon Essentials Hub</title><meta name="description" content="{esc(page_description)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#152b3a">
+<title>{esc(full_title)}</title><meta name="description" content="{esc(page_description)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#152b3a">
 <link rel="canonical" href="{esc(absolute(lang, route))}">{alternates}<link rel="alternate" hreflang="x-default" href="{esc(absolute('en', route))}">
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(titles[route])} | Nihon Essentials Hub"><meta property="og:description" content="{esc(page_description)}"><meta property="og:locale" content="{esc(meta['og'])}"><meta property="og:url" content="{esc(absolute(lang, route))}">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta property="og:image" content="{SITE}/assets/brand/neh-social.png"><meta property="og:image:alt" content="Nihon Essentials Hub">
+<meta property="og:type" content="{'profile' if route == AUTHOR_ROUTE else 'website'}"><meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{esc(page_description)}"><meta property="og:locale" content="{esc(meta['og'])}"><meta property="og:url" content="{esc(absolute(lang, route))}">
+<meta name="referrer" content="strict-origin-when-cross-origin">{og_image}
 {favicon_links(base)}<link rel="stylesheet" href="{versioned('site.css')}"><script defer src="{versioned('site.js')}"></script><script defer src="{versioned('brand-letters.js')}"></script><script id="locale-config" type="application/json">{config}</script><script defer src="{versioned('consent.js')}"></script><script defer src="{versioned('language.js')}"></script><script defer src="{versioned('analytics.js')}"></script></head>
 <body><a class="skip-link" href="#main">{esc(c['skip'])}</a>
 <header class="site-header"><div class="container header-inner"><a class="company-logo" href="{esc(link())}"><img src="{asset}brand/neh-wordmark-dark.svg" alt="Nihon Essentials Hub" width="360" height="88"></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation"><span>{esc(c['menu'])}</span><span class="menu-lines" aria-hidden="true"></span></button><nav id="navigation" class="nav-links" aria-label="{esc(c['menu'])}">{nav}{language_menu}</nav></div></header>'''
@@ -117,7 +212,9 @@ def build_page(lang, route):
 <article class="brand-card"><h3 class="brand-logo-area"><a href="{esc(bamboom_url)}" target="_blank" rel="noopener noreferrer" aria-label="{esc(c['bamLink'])}"><img class="brand-logo bamboom-logo" src="{asset}brand/bamboom-logo.png" alt="BAMBOOM" width="2048" height="448" loading="lazy"></a></h3><p>{esc(c['bamText'])}</p><p class="brand-trademark">{trademark_notice(c['bamTrademark'])}</p>{external(bamboom_url, c['bamLink'])}</article>
 <article class="brand-card"><h3 class="brand-logo-area"><a href="https://pix-kit.com/" target="_blank" rel="noopener noreferrer" aria-label="{esc(c['pixLink'])}"><img class="brand-logo pixkit-logo" src="{asset}brand/pix-kit-logo.png" alt="Pix-kit" width="346" height="132" loading="lazy"></a></h3><p data-pixkit-copy>{esc(c['pixText'])}</p><p class="brand-trademark">{trademark_notice(c['pixTrademark'])}</p>{external('https://pix-kit.com/', c['pixLink'])}</article>
 </div></div></section>
-<section class="authors-section" id="authors"><div class="container"><div class="section-heading"><p class="eyebrow">{esc(c['authors']['label'])}</p><h2>{esc(c['authors']['title'])}</h2></div><article class="author-card"><a class="author-photo-link" href="{AUTHOR}" target="_blank" rel="noopener noreferrer"><img class="author-photo" src="{asset}people/author.webp" alt="{esc(c['authors']['alt'])}" srcset="{asset}people/author-360.webp 360w, {asset}people/author.webp 600w" sizes="160px" width="600" height="592" loading="lazy" decoding="async"></a><div class="author-details"><h3>Nicolas Loffredo</h3><p>{esc(c['authors']['bio'])}</p>{external(AUTHOR, c['authors']['link'])}</div></article></div></section></main>'''
+<section class="authors-section" id="authors"><div class="container"><div class="section-heading"><p class="eyebrow">{esc(c['authors']['label'])}</p><h2>{esc(c['authors']['title'])}</h2></div><article class="author-card"><a class="author-photo-link" href="{AUTHOR}" target="_blank" rel="noopener noreferrer"><img class="author-photo" src="{asset}people/author.webp" alt="{esc(c['authors']['alt'])}" srcset="{asset}people/author-360.webp 360w, {asset}people/author.webp 600w" sizes="160px" width="600" height="592" loading="lazy" decoding="async"></a><div class="author-details"><h3><a href="{esc(link(AUTHOR_ROUTE))}">Nicolas Loffredo</a></h3><p>{esc(c['authors']['bio'])}</p>{external(AUTHOR, c['authors']['link'])}</div></article></div></section></main>'''
+    elif route == AUTHOR_ROUTE:
+        body = render_author_page(a, lang, versioned)
     elif route == '/about/':
         approach = ''.join(f'<article class="approach-item"><span class="item-number">0{i+1}</span><h3>{esc(title)}</h3><p>{esc(text)}</p></article>' for i, (title, text) in enumerate(c['approach']))
         facts = ''.join(f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>' for label, value in c['facts'])
@@ -148,11 +245,14 @@ def build_page(lang, route):
     if route == '/contact/':
         organization['email'] = EMAIL
     website = {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Nihon Essentials Hub', 'publisher': {'@id': SITE + '/#organization'}, 'inLanguage': [item['tag'] for item in LOCALES]}
-    page_type = 'AboutPage' if route == '/about/' else 'ContactPage' if route == '/contact/' else 'WebPage'
-    page = {'@type': page_type, '@id': absolute(lang, route) + '#webpage', 'url': absolute(lang, route), 'name': titles[route] + ' | Nihon Essentials Hub', 'description': page_description, 'inLanguage': meta['tag'], 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': SITE + '/#organization'}}
+    page_type = 'AboutPage' if route == '/about/' else 'ContactPage' if route == '/contact/' else 'ProfilePage' if route == AUTHOR_ROUTE else 'WebPage'
+    page = {'@type': page_type, '@id': absolute(lang, route) + '#webpage', 'url': absolute(lang, route), 'name': full_title, 'description': page_description, 'inLanguage': meta['tag'], 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': SITE + '/#organization'}}
     graph = [organization, website, page]
+    if route == AUTHOR_ROUTE:
+        page['about'] = page['mainEntity'] = {'@id': SITE + '/#author'}
+        graph += author_schema(a, lang)
     if route == '/':
-        graph.append({'@type': 'Person', '@id': SITE + '/#author', 'name': 'Nicolas Loffredo', 'url': AUTHOR, 'image': SITE + '/assets/people/author.webp', 'description': c['authors']['bio']})
+        graph.append({'@type': 'Person', '@id': SITE + '/#author', 'name': 'Nicolas Loffredo', 'url': absolute(lang, AUTHOR_ROUTE), 'image': SITE + '/assets/people/author.webp', 'description': c['authors']['bio'], 'sameAs': [AUTHOR_PAGE['amazonAuthor']]})
     schema = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>'
     cookies = c['cookies']
     consent = f'''<section id="cookie-banner" class="cookie-banner" hidden role="region" aria-labelledby="cookie-banner-title"><div class="container cookie-layout"><div><h2 id="cookie-banner-title">{esc(cookies['title'])}</h2><p>{esc(cookies['intro'])} <a href="{esc(link('/cookie-policy/'))}">{esc(cookies['policyLink'])}</a></p></div><div class="cookie-actions"><button type="button" data-cookie-accept>{esc(cookies['accept'])}</button><button type="button" data-cookie-reject>{esc(cookies['reject'])}</button><button type="button" data-cookie-manage>{esc(cookies['manage'])}</button></div></div></section>
