@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.5 - 2026-12-16
+
+- The author page no longer says the Arkarys saga has four volumes available: in all 19
+  languages it now says Book 1 is out in seven languages and the next volumes, for four in
+  all, are being written (page text and search description).
+- Remove the "All volumes" link under each edition, which only led back to Book 1 on Amazon.
+- `BookSeries` structured data now counts one published volume.
+
 ## 1.0.4 - 2026-12-14
 
 - Add an author page for Nicolas Loffredo at `/nicolas-loffredo/` in all 19 site languages:

@@ -129,7 +129,7 @@ def render_author_page(a, lang, versioned):
         cards += (f'<article class="saga-book" lang="{esc(language_tag(code))}">'
                   f'<a class="saga-cover" href="{esc(edition["url"])}" target="_blank" rel="noopener noreferrer"><img src="{versioned(image)}" alt="{esc(a["coverAlt"].format(title=title))}" width="334" height="500" loading="lazy" decoding="async"></a>'
                   f'<p class="saga-language">{esc(AUTHOR_PAGE["languageNames"][code])}</p><h3>{esc(title)}</h3>'
-                  f'<p class="saga-links">{external(edition["url"], a["buy"])}{external(AUTHOR_PAGE["searchUrls"][code], a["allVolumes"])}</p></article>')
+                  f'<p class="saga-links">{external(edition["url"], a["buy"])}</p></article>')
     return f'''<main id="main"><section class="author-hero"><div class="container author-hero-layout"><img class="author-hero-photo" src="{versioned('people/author.webp')}" srcset="{versioned('people/author-360.webp')} 360w, {versioned('people/author.webp')} 600w" sizes="(max-width: 700px) 220px, 300px" alt="{esc(a['alt'])}" width="600" height="592" decoding="async"><div><p class="eyebrow">{esc(a['eyebrow'])}</p><h1>Nicolas Loffredo</h1><p class="lead">{esc(a['lead'])}</p><div class="author-bio"{bio_attr}>{bio}</div>{external(AUTHOR_PAGE['amazonAuthor'], a['storeLink'])}</div></div></section>
 <section class="saga-section" id="arkarys"><div class="container"><div class="section-heading"><p class="eyebrow">{esc(a['sagaLabel'])}</p><h2>{esc(a['sagaTitle'])}</h2><p>{esc(a['sagaText'])}</p></div><h3 class="saga-books-label">{esc(a['booksLabel'])}</h3><div class="saga-grid">{cards}</div></div></section></main>'''
 

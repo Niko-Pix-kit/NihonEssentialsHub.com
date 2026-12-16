@@ -73,7 +73,7 @@ class AuthorPageTests(unittest.TestCase):
                 self.assertEqual(person['name'], 'Nicolas Loffredo')
                 self.assertIn(AUTHOR['amazonAuthor'], person['sameAs'])
                 series = next(item for item in items if item['@type'] == 'BookSeries')
-                self.assertEqual(series['numberOfItems'], 4)
+                self.assertEqual(series['numberOfItems'], 1)
                 books = [item for item in items if item['@type'] == 'Book']
                 self.assertEqual(len(books), 7)
                 for book in books:
