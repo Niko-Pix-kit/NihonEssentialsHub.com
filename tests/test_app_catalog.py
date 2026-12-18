@@ -164,8 +164,10 @@ class AppCatalogTests(unittest.TestCase):
                 self.assertIn(f'href="https://pix-kit.com{prefix}/privacy/wakaru.html"', card)
                 self.assertIn(labels['privacyLink'], CardText(card).text)
                 self.assertNotIn(labels['discover'] + '↗', CardText(card).text)
-                # Parents' progress reports are the card's key message in every language.
+                # Parents' progress reports are the card's key message in every language,
+                # with both storage services named.
                 self.assertIn('Dropbox', CardText(card).text)
+                self.assertIn('Google', CardText(card).text.split('Gemini Nano', 1)[1])
                 expected = f'wakaru/{code}.webp' if code in ('fr', 'ja') else 'wakaru.webp'
                 image = re.search(r'<img src="([^"]+)"', card)[1]
                 self.assertEqual(image, 'assets/catalog/applications/' + expected)

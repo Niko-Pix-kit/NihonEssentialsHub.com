@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.9 - 2026-12-18
+
+- The Wakaru card names Dropbox and Google Drive equally in all 19 languages: daily, weekly or
+  monthly reports are saved to Dropbox or Google Drive, so parents follow their child's
+  progress from their computer or phone. It no longer says the reports sync automatically to a
+  Dropbox folder.
+
 ## 1.0.8 - 2026-12-18
 
 - The Wakaru card links to its Google Play listing

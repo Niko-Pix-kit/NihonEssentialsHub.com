@@ -9,99 +9,99 @@
   "locales": {
     "fr": {
       "title": "Wakaru",
-      "description": "Wakaru enseigne le programme de l'école primaire japonaise au niveau de votre enfant, avec des corrections bienveillantes de Gemini Nano sur le téléphone. Les parents suivent ses progrès grâce aux rapports quotidiens, hebdomadaires et mensuels synchronisés dans leur dossier Dropbox.",
+      "description": "Wakaru enseigne le programme de l'école primaire japonaise au niveau de votre enfant, avec des corrections bienveillantes de Gemini Nano sur le téléphone. Rapports quotidiens, hebdomadaires ou mensuels enregistrés sur Dropbox ou Google Drive : suivez ses progrès depuis votre ordinateur ou téléphone.",
       "image": "assets/catalog/applications/wakaru/fr.webp",
       "privacyUrl": "https://pix-kit.com/fr/privacy/wakaru.html"
     },
     "ja": {
       "title": "Wakaru",
-      "description": "Wakaru は日本の小学校の学習内容をお子さまのレベルに合わせて教え、スマートフォンの中で Gemini Nano がやさしく訂正します。保護者は、選んだ Dropbox フォルダーに自動同期される毎日・毎週・毎月のレポートで成長を見守れます。",
+      "description": "Wakaru は日本の小学校の学習内容をお子さまのレベルに合わせて教え、スマートフォンの中で Gemini Nano がやさしく訂正します。毎日・毎週・毎月のレポートを Dropbox または Google ドライブに保存。パソコンやスマートフォンからお子さまの成長を見守れます。",
       "image": "assets/catalog/applications/wakaru/ja.webp",
       "privacyUrl": "https://pix-kit.com/ja/privacy/wakaru.html"
     },
     "zh-tw": {
       "title": "Wakaru",
-      "description": "Wakaru 依孩子的程度教授日本小學課程，由手機上的 Gemini Nano 寫出溫和的訂正。家長可透過自動同步到自選 Dropbox 資料夾的每日、每週和每月報告掌握孩子的進步。",
+      "description": "Wakaru 依孩子的程度教授日本小學課程，由手機上的 Gemini Nano 寫出溫和的訂正。每日、每週或每月報告儲存到 Dropbox 或 Google 雲端硬碟：從電腦或手機掌握孩子的進步。",
       "privacyUrl": "https://pix-kit.com/zh-tw/privacy/wakaru.html"
     },
     "nl": {
       "title": "Wakaru",
-      "description": "Wakaru leert het Japanse basisschoolcurriculum op het niveau van je kind, met vriendelijke correcties van Gemini Nano op de telefoon. Ouders volgen de vooruitgang met dagelijkse, wekelijkse en maandelijkse rapporten, automatisch gesynchroniseerd naar hun Dropbox-map.",
+      "description": "Wakaru leert het Japanse basisschoolcurriculum op het niveau van je kind, met vriendelijke correcties van Gemini Nano op de telefoon. Dagelijkse, wekelijkse of maandelijkse rapporten in Dropbox of Google Drive: volg de vooruitgang vanaf je computer of telefoon.",
       "privacyUrl": "https://pix-kit.com/nl/privacy/wakaru.html"
     },
     "pt-br": {
       "title": "Wakaru",
-      "description": "O Wakaru ensina o currículo do ensino fundamental japonês no nível do seu filho, com correções gentis do Gemini Nano no celular. Os pais acompanham o progresso com relatórios diários, semanais e mensais sincronizados automaticamente na pasta do Dropbox.",
+      "description": "O Wakaru ensina o currículo do ensino fundamental japonês no nível do seu filho, com correções gentis do Gemini Nano no celular. Relatórios diários, semanais ou mensais salvos no Dropbox ou no Google Drive: acompanhe o progresso pelo computador ou celular.",
       "privacyUrl": "https://pix-kit.com/pt-br/privacy/wakaru.html"
     },
     "zh-cn": {
       "title": "Wakaru",
-      "description": "Wakaru 按孩子的水平教授日本小学课程，由手机上的 Gemini Nano 写出温和的纠正。家长可通过自动同步到自选 Dropbox 文件夹的每日、每周和每月报告了解孩子的进步。",
+      "description": "Wakaru 按孩子的水平教授日本小学课程，由手机上的 Gemini Nano 写出温和的纠正。每日、每周或每月报告保存到 Dropbox 或 Google 云端硬盘：在电脑或手机上了解孩子的进步。",
       "privacyUrl": "https://pix-kit.com/zh-cn/privacy/wakaru.html"
     },
     "pt": {
       "title": "Wakaru",
-      "description": "O Wakaru ensina o programa do ensino primário japonês ao nível do seu filho, com correções amáveis do Gemini Nano no telemóvel. Os pais acompanham o progresso com relatórios diários, semanais e mensais sincronizados automaticamente na pasta do Dropbox.",
+      "description": "O Wakaru ensina o programa do ensino primário japonês ao nível do seu filho, com correções amáveis do Gemini Nano no telemóvel. Relatórios diários, semanais ou mensais guardados no Dropbox ou no Google Drive: acompanhe o progresso no computador ou telemóvel.",
       "privacyUrl": "https://pix-kit.com/pt/privacy/wakaru.html"
     },
     "es": {
       "title": "Wakaru",
-      "description": "Wakaru enseña el programa de primaria de Japón al nivel de tu hijo, con correcciones amables de Gemini Nano en el teléfono. Los padres siguen su progreso con informes diarios, semanales y mensuales sincronizados automáticamente en su carpeta de Dropbox.",
+      "description": "Wakaru enseña el programa de primaria de Japón al nivel de tu hijo, con correcciones amables de Gemini Nano en el teléfono. Informes diarios, semanales o mensuales guardados en Dropbox o Google Drive: sigue su progreso desde el ordenador o el teléfono.",
       "privacyUrl": "https://pix-kit.com/es/privacy/wakaru.html"
     },
     "de": {
       "title": "Wakaru",
-      "description": "Wakaru vermittelt den Lehrplan der japanischen Grundschule auf dem Niveau Ihres Kindes, mit freundlichen Korrekturen von Gemini Nano auf dem Telefon. Eltern verfolgen die Fortschritte mit täglichen, wöchentlichen und monatlichen Berichten, automatisch in ihrem Dropbox-Ordner.",
+      "description": "Wakaru vermittelt den Lehrplan der japanischen Grundschule auf dem Niveau Ihres Kindes, mit freundlichen Korrekturen von Gemini Nano auf dem Telefon. Tägliche, wöchentliche oder monatliche Berichte in Dropbox oder Google Drive: Fortschritte am Computer oder Telefon verfolgen.",
       "privacyUrl": "https://pix-kit.com/de/privacy/wakaru.html"
     },
     "tr": {
       "title": "Wakaru",
-      "description": "Wakaru, Japon ilkokul müfredatını çocuğunuzun seviyesinde öğretir; nazik düzeltmeleri telefonda Gemini Nano yazar. Ebeveynler, seçtikleri Dropbox klasörüne otomatik eşitlenen günlük, haftalık ve aylık raporlarla ilerlemeyi takip eder.",
+      "description": "Wakaru, Japon ilkokul müfredatını çocuğunuzun seviyesinde öğretir; nazik düzeltmeleri telefonda Gemini Nano yazar. Günlük, haftalık veya aylık raporlar Dropbox ya da Google Drive'a kaydedilir: ilerlemeyi bilgisayarınızdan veya telefonunuzdan izleyin.",
       "privacyUrl": "https://pix-kit.com/tr/privacy/wakaru.html"
     },
     "id": {
       "title": "Wakaru",
-      "description": "Wakaru mengajarkan kurikulum sekolah dasar Jepang sesuai tingkat anak Anda, dengan koreksi ramah dari Gemini Nano di ponsel. Orang tua memantau kemajuan lewat laporan harian, mingguan, dan bulanan yang otomatis disinkronkan ke folder Dropbox mereka.",
+      "description": "Wakaru mengajarkan kurikulum sekolah dasar Jepang sesuai tingkat anak Anda, dengan koreksi ramah dari Gemini Nano di ponsel. Laporan harian, mingguan, atau bulanan disimpan ke Dropbox atau Google Drive: pantau kemajuan anak dari komputer atau ponsel.",
       "privacyUrl": "https://pix-kit.com/id/privacy/wakaru.html"
     },
     "pl": {
       "title": "Wakaru",
-      "description": "Wakaru uczy programu japońskiej szkoły podstawowej na poziomie dziecka, z życzliwymi poprawkami Gemini Nano na telefonie. Rodzice śledzą postępy dzięki codziennym, tygodniowym i miesięcznym raportom automatycznie synchronizowanym z ich folderem Dropbox.",
+      "description": "Wakaru uczy programu japońskiej szkoły podstawowej na poziomie dziecka, z życzliwymi poprawkami Gemini Nano na telefonie. Codzienne, tygodniowe lub miesięczne raporty zapisane w Dropbox lub na Dysku Google: śledź postępy na komputerze lub telefonie.",
       "privacyUrl": "https://pix-kit.com/pl/privacy/wakaru.html"
     },
     "en": {
       "title": "Wakaru",
-      "description": "Wakaru teaches the Japanese primary school curriculum at your child's level, with kind corrections by Gemini Nano on the phone. Parents follow progress in daily, weekly and monthly reports synced automatically to a Dropbox folder of their choice.",
+      "description": "Wakaru teaches the Japanese primary school curriculum at your child's level, with kind corrections by Gemini Nano on the phone. Daily, weekly or monthly reports saved to Dropbox or Google Drive: follow your child's progress from your computer or phone.",
       "privacyUrl": "https://pix-kit.com/privacy/wakaru.html"
     },
     "ko": {
       "title": "Wakaru",
-      "description": "Wakaru는 일본 초등학교 교육과정을 아이의 수준에 맞춰 가르치고, 휴대폰 안에서 Gemini Nano가 친절하게 교정합니다. 부모는 선택한 Dropbox 폴더에 자동 동기화되는 일간·주간·월간 보고서로 아이의 성장을 확인합니다.",
+      "description": "Wakaru는 일본 초등학교 교육과정을 아이의 수준에 맞춰 가르치고, 휴대폰 안에서 Gemini Nano가 친절하게 교정합니다. 일간·주간·월간 보고서를 Dropbox 또는 Google Drive에 저장해 컴퓨터나 휴대폰에서 아이의 성장을 확인하세요.",
       "privacyUrl": "https://pix-kit.com/ko/privacy/wakaru.html"
     },
     "it": {
       "title": "Wakaru",
-      "description": "Wakaru insegna il programma della scuola primaria giapponese al livello di tuo figlio, con correzioni gentili di Gemini Nano sul telefono. I genitori seguono i progressi con report giornalieri, settimanali e mensili sincronizzati automaticamente nella loro cartella Dropbox.",
+      "description": "Wakaru insegna il programma della scuola primaria giapponese al livello di tuo figlio, con correzioni gentili di Gemini Nano sul telefono. Report giornalieri, settimanali o mensili salvati su Dropbox o Google Drive: segui i progressi da computer o telefono.",
       "privacyUrl": "https://pix-kit.com/it/privacy/wakaru.html"
     },
     "hi": {
       "title": "Wakaru",
-      "description": "Wakaru जापानी प्राथमिक विद्यालय का पाठ्यक्रम आपके बच्चे के स्तर पर सिखाता है, फ़ोन पर Gemini Nano के स्नेहपूर्ण सुधारों के साथ। माता-पिता दैनिक, साप्ताहिक और मासिक रिपोर्ट से प्रगति देखते हैं, जो उनके Dropbox फ़ोल्डर में अपने-आप सिंक होती हैं।",
+      "description": "Wakaru जापानी प्राथमिक विद्यालय का पाठ्यक्रम आपके बच्चे के स्तर पर सिखाता है, फ़ोन पर Gemini Nano के स्नेहपूर्ण सुधारों के साथ। दैनिक, साप्ताहिक या मासिक रिपोर्ट Dropbox या Google Drive में सहेजी जाती हैं: कंप्यूटर या फ़ोन से प्रगति देखें।",
       "privacyUrl": "https://pix-kit.com/hi/privacy/wakaru.html"
     },
     "ar": {
       "title": "Wakaru",
-      "description": "يعلّم Wakaru منهج المدرسة الابتدائية اليابانية بمستوى طفلك، مع تصحيحات لطيفة يكتبها Gemini Nano على الهاتف. ويتابع الوالدان التقدّم عبر تقارير يومية وأسبوعية وشهرية تُزامَن تلقائيًا مع مجلد Dropbox الخاص بهما.",
+      "description": "يعلّم Wakaru منهج المدرسة الابتدائية اليابانية بمستوى طفلك، مع تصحيحات لطيفة يكتبها Gemini Nano على الهاتف. تقارير يومية أو أسبوعية أو شهرية تُحفَظ في Dropbox أو Google Drive: تابِع تقدّم طفلك من الحاسوب أو الهاتف.",
       "privacyUrl": "https://pix-kit.com/ar/privacy/wakaru.html"
     },
     "ru": {
       "title": "Wakaru",
-      "description": "Wakaru обучает по программе японской начальной школы на уровне вашего ребёнка, а добрые исправления пишет на телефоне Gemini Nano. Родители следят за успехами по ежедневным, еженедельным и ежемесячным отчётам, которые сами синхронизируются с их папкой Dropbox.",
+      "description": "Wakaru обучает по программе японской начальной школы на уровне вашего ребёнка, а добрые исправления пишет на телефоне Gemini Nano. Ежедневные, еженедельные или ежемесячные отчёты сохраняются в Dropbox или Google Диск: следите за успехами с компьютера или телефона.",
       "privacyUrl": "https://pix-kit.com/ru/privacy/wakaru.html"
     },
     "uk": {
       "title": "Wakaru",
-      "description": "Wakaru навчає за програмою японської початкової школи на рівні вашої дитини, а доброзичливі виправлення пише на телефоні Gemini Nano. Батьки стежать за успіхами за щоденними, щотижневими й щомісячними звітами, що самі синхронізуються з їхньою текою Dropbox.",
+      "description": "Wakaru навчає за програмою японської початкової школи на рівні вашої дитини, а доброзичливі виправлення пише на телефоні Gemini Nano. Щоденні, щотижневі або щомісячні звіти зберігаються в Dropbox або Google Диск: стежте за успіхами з комп’ютера чи телефона.",
       "privacyUrl": "https://pix-kit.com/uk/privacy/wakaru.html"
     }
   },
