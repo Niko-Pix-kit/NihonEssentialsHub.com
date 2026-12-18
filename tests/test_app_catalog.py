@@ -1,4 +1,5 @@
 """Regression checks for release ordering and genuine app language support."""
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import hashlib
@@ -147,7 +148,7 @@ class AppCatalogTests(unittest.TestCase):
         # The listing's graphic carries text, so each language shows its own translated file.
         self.assertEqual(len(digests), len(LOCALES))
 
-    def test_wakaru_card_links_to_its_privacy_policy_in_each_site_language(self):
+    def test_wakaru_card_links_to_google_play_and_its_privacy_policy_in_each_site_language(self):
         catalog = load_catalog(ROOT)
         for locale in LOCALES:
             code = locale['code']
@@ -155,17 +156,45 @@ class AppCatalogTests(unittest.TestCase):
             with self.subTest(locale=code):
                 markup = render_carousels(catalog, labels, code, base='', locale_meta=LOCALES)
                 card = re.search(r'<article[^>]*data-catalog-id="wakaru".*?</article>', markup)[0]
+                store = re.search(r'<a class="store-badge" href="([^"]+)"[^>]*><img src="([^"]+)" alt="([^"]+)"', card)
+                self.assertEqual(store[1], 'https://play.google.com/store/apps/details?id=com.pixkit.wakaru')
+                self.assertEqual(store[2], f'assets/catalog/badges/google-play/{code}.svg')
+                self.assertEqual(unescape(store[3]), labels['googlePlay'])
                 prefix = '' if code == 'en' else f'/{code}'
                 self.assertIn(f'href="https://pix-kit.com{prefix}/privacy/wakaru.html"', card)
                 self.assertIn(labels['privacyLink'], CardText(card).text)
                 self.assertNotIn(labels['discover'] + '↗', CardText(card).text)
+                # Parents' progress reports are the card's key message in every language.
+                self.assertIn('Dropbox', CardText(card).text)
                 expected = f'wakaru/{code}.webp' if code in ('fr', 'ja') else 'wakaru.webp'
                 image = re.search(r'<img src="([^"]+)"', card)[1]
                 self.assertEqual(image, 'assets/catalog/applications/' + expected)
                 self.assertTrue((ROOT / image).is_file())
 
+    def test_every_site_language_has_the_official_google_play_badge(self):
+        badges = json.loads((ROOT / 'data/catalog/google-play-badges.json').read_text())['badges']
+        self.assertEqual(set(badges), {locale['code'] for locale in LOCALES})
+        for code, badge in badges.items():
+            with self.subTest(locale=code):
+                data = (ROOT / f'assets/catalog/badges/google-play/{code}.svg').read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), badge['sha256'])
+                self.assertTrue(LABELS[code]['googlePlay'].strip())
+
+    def test_store_cards_without_a_privacy_url_show_only_the_badge(self):
+        self.write(self.app('listed', linkKind='store'))
+        markup = render_carousels(load_catalog(self.root), LABELS['de'], 'de', base='', locale_meta=LOCALES)
+        self.assertIn('assets/catalog/badges/google-play/de.svg', markup)
+        self.assertNotIn(LABELS['de']['privacyLink'], CardText(markup).text)
+
+    def test_invalid_privacy_urls_are_rejected(self):
+        for value in ('', 'http://example.com/privacy', 'javascript:alert(1)', 7):
+            with self.subTest(privacyUrl=value):
+                self.write(self.app('bad-privacy', privacyUrl=value))
+                with self.assertRaises(ValueError):
+                    load_catalog(self.root)
+
     def test_unknown_link_kinds_are_rejected(self):
-        self.write(self.app('bad-link', linkKind='store'))
+        self.write(self.app('bad-link', linkKind='download'))
         with self.assertRaises(ValueError):
             load_catalog(self.root)
 

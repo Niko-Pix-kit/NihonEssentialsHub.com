@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.8 - 2026-12-18
+
+- The Wakaru card links to its Google Play listing
+  (`https://play.google.com/store/apps/details?id=com.pixkit.wakaru`) with Google's official
+  « Get it on Google Play » badge in the page's language, and keeps a « Privacy policy » link
+  to its policy on pix-kit.com in that language, beside the badge.
+- Its description, in all 19 languages, says that parents follow their child's progress with
+  daily, weekly and monthly reports synced automatically to a Dropbox folder of their choice.
+- Cards accept `linkKind: store`, shown as the Google Play badge, and an optional `privacyUrl`
+  that adds a privacy policy link; an invalid `privacyUrl` fails the build. The 19 badges are
+  in `assets/catalog/badges/google-play/`, checked against `data/catalog/google-play-badges.json`.
+
 ## 1.0.7 - 2026-12-18
 
 - The applications carousel shows Wakaru, Pix-kit's app that teaches the Japanese primary

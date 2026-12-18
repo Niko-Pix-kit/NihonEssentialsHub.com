@@ -8,8 +8,12 @@ import math
 import re
 
 CATEGORIES = ('products', 'applications', 'books')
-# What a card's link opens: the item's own page, a store search, or (for an app not yet in a store) its privacy policy.
-LINK_KINDS = ('product', 'search', 'privacy')
+# What a card's link opens: the item's own page, a store search, an app's Google Play listing
+# (shown as the official badge), or (for an app not yet in a store) its privacy policy.
+LINK_KINDS = ('product', 'search', 'store', 'privacy')
+BADGE_FOLDER = 'assets/catalog/badges/google-play'
+GOOGLE_PLAY_BADGES = json.loads((Path(__file__).resolve().parents[1] / 'data/catalog/google-play-badges.json')
+                                .read_text(encoding='utf-8'))['badges']
 
 
 def amazon_language_url(url, lang):
@@ -109,8 +113,10 @@ def load_catalog(root):
                             raise ValueError(f'{locale}: missing {field}')
                     safe_url(variant.get('url', item.get('url')))
                     safe_url(variant.get('image', item.get('image')), root, image=True)
+                    if 'privacyUrl' in variant or 'privacyUrl' in item:
+                        safe_url(variant.get('privacyUrl', item.get('privacyUrl')))
                     if variant.get('linkKind', item.get('linkKind', 'product')) not in LINK_KINDS:
-                        raise ValueError('linkKind must be product, search or privacy')
+                        raise ValueError('linkKind must be product, search, store or privacy')
                 items.append(item)
             except (ValueError, KeyError, TypeError, AttributeError) as error:
                 raise ValueError(f'{path.relative_to(root)}: {error}') from error
@@ -135,6 +141,44 @@ def select_variant(item, lang, category):
     return None
 
 
+def render_card_links(card, labels, lang, category, base='./'):
+    """Render the links under a card's description.
+
+    Args:
+        card: The card merged with its selected locale or edition.
+        labels: The catalog labels of the page's language.
+        lang: The page's language code, which selects the Google Play badge.
+        category: The card's catalog category.
+        base: The relative path from the page to the site root.
+
+    Returns:
+        The links' markup: the main link (a text link, or the Google Play badge for a store
+        listing), followed by a privacy policy link when the card has a ``privacyUrl``.
+    """
+    esc = lambda value: escape(str(value), quote=True)
+    external = 'target="_blank" rel="noopener noreferrer"'
+    url = amazon_language_url(card['url'], lang) if category == 'products' else card['url']
+    kind = card.get('linkKind')
+    if kind == 'store':
+        code = lang if lang in GOOGLE_PLAY_BADGES else 'en'
+        badge = GOOGLE_PLAY_BADGES[code]
+        links = (f'<a class="store-badge" href="{esc(url)}" {external}><img src="{esc(base)}{BADGE_FOLDER}/{code}.svg" '
+                 f'alt="{esc(labels["googlePlay"])}" width="{badge["width"]}" height="{badge["height"]}" loading="lazy" decoding="async"></a>')
+    else:
+        action = labels['bookLink'] if category == 'books' else labels['discover']
+        if kind == 'search':
+            action = labels.get('bookSearch', labels['bookLink'])
+        elif kind == 'privacy':
+            action = labels['privacyLink']
+        links = f'<a class="external-link" href="{esc(url)}" {external}>{esc(action)}<span aria-hidden="true">↗</span></a>'
+    if not card.get('privacyUrl'):
+        return links
+    privacy = (f'<a class="external-link" href="{esc(card["privacyUrl"])}" {external}>'
+               f'{esc(labels["privacyLink"])}<span aria-hidden="true">↗</span></a>')
+    # Side by side, so a second link does not make the card taller than its neighbours.
+    return f'<div class="catalog-links">{links}{privacy}</div>'
+
+
 def render_carousels(catalog, labels, lang, base='./', author_url='', locale_meta=()):
     esc = lambda value: escape(str(value), quote=True)
     sections = []
@@ -147,18 +191,12 @@ def render_carousels(catalog, labels, lang, base='./', author_url='', locale_met
             image = card['image']
             if not image.startswith('https://'):
                 image = base + image
-            action = labels['bookLink'] if category == 'books' else labels['discover']
-            if card.get('linkKind') == 'search':
-                action = labels.get('bookSearch', labels['bookLink'])
-            elif card.get('linkKind') == 'privacy':
-                action = labels['privacyLink']
             position = labels['position'].format(current=index + 1, total=len(cards))
             fallback = category == 'books' and card['editionLocale'] == 'en' and lang != 'en'
             language_note = f'<p class="catalog-edition">{esc(labels["englishEdition"])}</p>' if fallback else ''
             text_lang = f' lang="{esc(card["editionLocale"])}" dir="auto"' if category == 'books' else ''
             app_languages = render_app_languages(card, labels, lang, locale_meta) if category == 'applications' else ''
-            url = amazon_language_url(card['url'], lang) if category == 'products' else card['url']
-            slides.append(f'''<article class="catalog-slide" data-catalog-id="{esc(card['id'])}" aria-label="{esc(position)}"><div class="catalog-image"><img src="{esc(image)}" alt="{esc(card['title'])}" width="800" height="600" loading="lazy" decoding="async"></div><div class="catalog-copy"><p class="eyebrow">{esc(card.get('author', card.get('brand', '')))}</p>{language_note}<h3{text_lang}>{esc(card['title'])}</h3><p class="catalog-description"{text_lang}>{esc(card['description'])}</p>{app_languages}<a class="external-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(action)}<span aria-hidden="true">↗</span></a></div></article>''')
+            slides.append(f'''<article class="catalog-slide" data-catalog-id="{esc(card['id'])}" aria-label="{esc(position)}"><div class="catalog-image"><img src="{esc(image)}" alt="{esc(card['title'])}" width="800" height="600" loading="lazy" decoding="async"></div><div class="catalog-copy"><p class="eyebrow">{esc(card.get('author', card.get('brand', '')))}</p>{language_note}<h3{text_lang}>{esc(card['title'])}</h3><p class="catalog-description"{text_lang}>{esc(card['description'])}</p>{app_languages}{render_card_links(card, labels, lang, category, base)}</div></article>''')
         controls = ''
         if len(cards) > 1:
             controls = f'''<div class="carousel-controls" hidden><span class="carousel-position" aria-live="polite" aria-atomic="true" data-position-template="{esc(labels['position'])}">{esc(labels['position'].format(current=1, total=len(cards)))}</span><button type="button" data-carousel-prev aria-label="{esc(labels['previous'])}" aria-controls="{track_id}"><span aria-hidden="true">←</span></button><button type="button" data-carousel-toggle aria-label="{esc(labels['pause'])}" data-pause-label="{esc(labels['pause'])}" data-play-label="{esc(labels['play'])}" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button type="button" data-carousel-next aria-label="{esc(labels['next'])}" aria-controls="{track_id}"><span aria-hidden="true">→</span></button></div>'''

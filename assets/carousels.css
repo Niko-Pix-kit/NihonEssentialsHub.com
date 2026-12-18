@@ -36,3 +36,4 @@ html[dir=rtl] .carousel-controls button span{transform:scaleX(-1)}
 /* An infinite loop has no meaningful scrollbar endpoints. Swiping remains available. */
 .carousel-track[data-carousel-loop]{scrollbar-width:none;padding-bottom:0}
 .carousel-track[data-carousel-loop]::-webkit-scrollbar{display:none}
+.catalog-copy .store-badge{display:inline-block;margin-top:26px;line-height:0}.catalog-copy .store-badge img{height:46px;width:auto}.catalog-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:20px}.catalog-copy .catalog-links>a{margin-top:0}@media(max-width:700px){.catalog-copy .store-badge img{height:40px}.catalog-links{margin-top:14px}}
