@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.6 - 2026-12-18
+
+- The Scribosaurus card of the applications carousel shows the app's current Google Play
+  feature graphic (« No more layout headaches ») in the page's language: one image per site
+  language under `assets/catalog/applications/scribosaurus/`, English in
+  `assets/catalog/applications/scribosaurus.webp`, replacing the former dark graphic.
+- Its description says, in all 19 languages, that a book can be protected with a password,
+  free since Scribosaurus 1.0.61, with the wording of pix-kit.com.
+- A test checks that every site language shows its own Scribosaurus graphic.
+
 ## 1.0.5 - 2026-12-16
 
 - The author page no longer says the Arkarys saga has four volumes available: in all 19

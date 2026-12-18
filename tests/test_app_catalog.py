@@ -1,7 +1,9 @@
 """Regression checks for release ordering and genuine app language support."""
 from html.parser import HTMLParser
 from pathlib import Path
+import hashlib
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -130,6 +132,20 @@ class AppCatalogTests(unittest.TestCase):
                 self.assertIn('Français', cards['pix-moments'])
                 self.assertIn('日本語', cards['pix-moments'])
 
+
+    def test_scribosaurus_card_shows_the_feature_graphic_of_each_site_language(self):
+        catalog = load_catalog(ROOT)
+        digests = set()
+        for locale in LOCALES:
+            code = locale['code']
+            with self.subTest(locale=code):
+                markup = render_carousels(catalog, LABELS[code], code, base='', locale_meta=LOCALES)
+                image = re.search(r'data-catalog-id="scribosaurus".*?<img src="([^"]+)"', markup)[1]
+                expected = 'scribosaurus.webp' if code == 'en' else f'scribosaurus/{code}.webp'
+                self.assertEqual(image, 'assets/catalog/applications/' + expected)
+                digests.add(hashlib.sha256((ROOT / image).read_bytes()).hexdigest())
+        # The listing's graphic carries text, so each language shows its own translated file.
+        self.assertEqual(len(digests), len(LOCALES))
 
 if __name__ == '__main__':
     unittest.main()
