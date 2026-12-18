@@ -8,6 +8,8 @@ import math
 import re
 
 CATEGORIES = ('products', 'applications', 'books')
+# What a card's link opens: the item's own page, a store search, or (for an app not yet in a store) its privacy policy.
+LINK_KINDS = ('product', 'search', 'privacy')
 
 
 def amazon_language_url(url, lang):
@@ -107,8 +109,8 @@ def load_catalog(root):
                             raise ValueError(f'{locale}: missing {field}')
                     safe_url(variant.get('url', item.get('url')))
                     safe_url(variant.get('image', item.get('image')), root, image=True)
-                    if variant.get('linkKind', 'product') not in ('product', 'search'):
-                        raise ValueError('linkKind must be product or search')
+                    if variant.get('linkKind', item.get('linkKind', 'product')) not in LINK_KINDS:
+                        raise ValueError('linkKind must be product, search or privacy')
                 items.append(item)
             except (ValueError, KeyError, TypeError, AttributeError) as error:
                 raise ValueError(f'{path.relative_to(root)}: {error}') from error
@@ -148,6 +150,8 @@ def render_carousels(catalog, labels, lang, base='./', author_url='', locale_met
             action = labels['bookLink'] if category == 'books' else labels['discover']
             if card.get('linkKind') == 'search':
                 action = labels.get('bookSearch', labels['bookLink'])
+            elif card.get('linkKind') == 'privacy':
+                action = labels['privacyLink']
             position = labels['position'].format(current=index + 1, total=len(cards))
             fallback = category == 'books' and card['editionLocale'] == 'en' and lang != 'en'
             language_note = f'<p class="catalog-edition">{esc(labels["englishEdition"])}</p>' if fallback else ''

@@ -147,5 +147,28 @@ class AppCatalogTests(unittest.TestCase):
         # The listing's graphic carries text, so each language shows its own translated file.
         self.assertEqual(len(digests), len(LOCALES))
 
+    def test_wakaru_card_links_to_its_privacy_policy_in_each_site_language(self):
+        catalog = load_catalog(ROOT)
+        for locale in LOCALES:
+            code = locale['code']
+            labels = LABELS[code]
+            with self.subTest(locale=code):
+                markup = render_carousels(catalog, labels, code, base='', locale_meta=LOCALES)
+                card = re.search(r'<article[^>]*data-catalog-id="wakaru".*?</article>', markup)[0]
+                prefix = '' if code == 'en' else f'/{code}'
+                self.assertIn(f'href="https://pix-kit.com{prefix}/privacy/wakaru.html"', card)
+                self.assertIn(labels['privacyLink'], CardText(card).text)
+                self.assertNotIn(labels['discover'] + '↗', CardText(card).text)
+                expected = f'wakaru/{code}.webp' if code in ('fr', 'ja') else 'wakaru.webp'
+                image = re.search(r'<img src="([^"]+)"', card)[1]
+                self.assertEqual(image, 'assets/catalog/applications/' + expected)
+                self.assertTrue((ROOT / image).is_file())
+
+    def test_unknown_link_kinds_are_rejected(self):
+        self.write(self.app('bad-link', linkKind='store'))
+        with self.assertRaises(ValueError):
+            load_catalog(self.root)
+
+
 if __name__ == '__main__':
     unittest.main()

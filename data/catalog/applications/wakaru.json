@@ -1,0 +1,112 @@
+{
+  "id": "wakaru",
+  "order": 40,
+  "brand": "Pix-kit",
+  "image": "assets/catalog/applications/wakaru.webp",
+  "url": "https://pix-kit.com/privacy/wakaru.html",
+  "linkKind": "privacy",
+  "locales": {
+    "fr": {
+      "title": "Wakaru",
+      "description": "Wakaru enseigne le programme de l'école primaire japonaise (kanji, maths, sciences et plus) au niveau de votre enfant et s'adapte à chaque réponse. Des corrections bienveillantes rédigées sur le téléphone par Gemini Nano. Sans publicité ni compte.",
+      "url": "https://pix-kit.com/fr/privacy/wakaru.html",
+      "image": "assets/catalog/applications/wakaru/fr.webp"
+    },
+    "ja": {
+      "title": "Wakaru",
+      "description": "Wakaru は、日本の小学校の学習内容（漢字、算数、理科など）をお子さまのレベルに合わせて教え、答えるたびに学びを調整します。スマートフォンの中で Gemini Nano がやさしく訂正します。広告なし、アカウント不要。",
+      "url": "https://pix-kit.com/ja/privacy/wakaru.html",
+      "image": "assets/catalog/applications/wakaru/ja.webp"
+    },
+    "zh-tw": {
+      "title": "Wakaru",
+      "description": "Wakaru 依孩子自己的程度教授日本小學課程（漢字、算數、自然等），並依每次作答調整。由手機上的 Gemini Nano 寫出溫和的訂正。無廣告，不需帳號。",
+      "url": "https://pix-kit.com/zh-tw/privacy/wakaru.html"
+    },
+    "nl": {
+      "title": "Wakaru",
+      "description": "Wakaru leert het Japanse basisschoolcurriculum (kanji, rekenen, natuurkunde en meer) op het niveau van je kind en past zich aan elk antwoord aan. Vriendelijke correcties, op de telefoon geschreven door Gemini Nano. Geen advertenties, geen account.",
+      "url": "https://pix-kit.com/nl/privacy/wakaru.html"
+    },
+    "pt-br": {
+      "title": "Wakaru",
+      "description": "O Wakaru ensina o currículo do ensino fundamental japonês (kanji, matemática, ciências e mais) no nível do seu filho e se adapta a cada resposta. Correções gentis escritas no celular pelo Gemini Nano. Sem anúncios e sem conta.",
+      "url": "https://pix-kit.com/pt-br/privacy/wakaru.html"
+    },
+    "zh-cn": {
+      "title": "Wakaru",
+      "description": "Wakaru 按孩子自己的水平教授日本小学课程（汉字、算术、科学等），并根据每次作答进行调整。由手机上的 Gemini Nano 写出温和的纠正。无广告，无需账户。",
+      "url": "https://pix-kit.com/zh-cn/privacy/wakaru.html"
+    },
+    "pt": {
+      "title": "Wakaru",
+      "description": "O Wakaru ensina o programa do ensino primário japonês (kanji, matemática, ciências e mais) ao nível do seu filho e adapta-se a cada resposta. Correções amáveis escritas no telemóvel pelo Gemini Nano. Sem anúncios nem conta.",
+      "url": "https://pix-kit.com/pt/privacy/wakaru.html"
+    },
+    "es": {
+      "title": "Wakaru",
+      "description": "Wakaru enseña el programa de primaria de Japón (kanji, matemáticas, ciencias y más) al nivel de tu hijo y se adapta a cada respuesta. Correcciones amables escritas en el teléfono por Gemini Nano. Sin anuncios ni cuenta.",
+      "url": "https://pix-kit.com/es/privacy/wakaru.html"
+    },
+    "de": {
+      "title": "Wakaru",
+      "description": "Wakaru vermittelt den Lehrplan der japanischen Grundschule (Kanji, Mathe, Naturkunde und mehr) auf dem Niveau Ihres Kindes und passt sich jeder Antwort an. Freundliche Korrekturen, auf dem Telefon von Gemini Nano geschrieben. Ohne Werbung, ohne Konto.",
+      "url": "https://pix-kit.com/de/privacy/wakaru.html"
+    },
+    "tr": {
+      "title": "Wakaru",
+      "description": "Wakaru, Japon ilkokul müfredatını (kanji, matematik, fen ve daha fazlası) çocuğunuzun kendi seviyesinde öğretir ve her cevaba uyum sağlar. Nazik düzeltmeleri telefonda Gemini Nano yazar. Reklam yok, hesap gerekmez.",
+      "url": "https://pix-kit.com/tr/privacy/wakaru.html"
+    },
+    "id": {
+      "title": "Wakaru",
+      "description": "Wakaru mengajarkan kurikulum sekolah dasar Jepang (kanji, matematika, sains, dan lainnya) sesuai tingkat anak Anda dan menyesuaikan diri dengan setiap jawaban. Koreksi yang ramah ditulis di ponsel oleh Gemini Nano. Tanpa iklan, tanpa akun.",
+      "url": "https://pix-kit.com/id/privacy/wakaru.html"
+    },
+    "pl": {
+      "title": "Wakaru",
+      "description": "Wakaru uczy programu japońskiej szkoły podstawowej (kanji, matematyka, przyroda i więcej) na poziomie dziecka i dopasowuje się do każdej odpowiedzi. Życzliwe poprawki pisane na telefonie przez Gemini Nano. Bez reklam i bez konta.",
+      "url": "https://pix-kit.com/pl/privacy/wakaru.html"
+    },
+    "en": {
+      "title": "Wakaru",
+      "description": "Wakaru teaches the Japanese primary school curriculum (kanji, maths, science and more) at your child's own level and adapts to every answer. Kind corrections written on the phone by Gemini Nano. No ads, no account.",
+      "url": "https://pix-kit.com/privacy/wakaru.html"
+    },
+    "ko": {
+      "title": "Wakaru",
+      "description": "Wakaru는 일본 초등학교 교육과정(한자, 산수, 과학 등)을 아이의 수준에 맞춰 가르치고 답할 때마다 학습을 조정합니다. 휴대폰 안에서 Gemini Nano가 친절한 교정을 써 줍니다. 광고 없음, 계정 불필요.",
+      "url": "https://pix-kit.com/ko/privacy/wakaru.html"
+    },
+    "it": {
+      "title": "Wakaru",
+      "description": "Wakaru insegna il programma della scuola primaria giapponese (kanji, matematica, scienze e altro) al livello di tuo figlio e si adatta a ogni risposta. Correzioni gentili scritte sul telefono da Gemini Nano. Senza pubblicità né account.",
+      "url": "https://pix-kit.com/it/privacy/wakaru.html"
+    },
+    "hi": {
+      "title": "Wakaru",
+      "description": "Wakaru जापानी प्राथमिक विद्यालय का पाठ्यक्रम (कांजी, गणित, विज्ञान और बहुत कुछ) आपके बच्चे के अपने स्तर पर सिखाता है और हर जवाब के अनुसार ढलता है। फ़ोन पर Gemini Nano द्वारा लिखे गए स्नेहपूर्ण सुधार। न विज्ञापन, न खाता।",
+      "url": "https://pix-kit.com/hi/privacy/wakaru.html"
+    },
+    "ar": {
+      "title": "Wakaru",
+      "description": "يعلّم Wakaru منهج المدرسة الابتدائية اليابانية (الكانجي والرياضيات والعلوم وغيرها) بمستوى طفلك ويتكيّف مع كل إجابة. تصحيحات لطيفة يكتبها Gemini Nano على الهاتف. بلا إعلانات ولا حساب.",
+      "url": "https://pix-kit.com/ar/privacy/wakaru.html"
+    },
+    "ru": {
+      "title": "Wakaru",
+      "description": "Wakaru обучает по программе японской начальной школы (кандзи, математика, естествознание и другое) на уровне вашего ребёнка и подстраивается под каждый ответ. Добрые исправления пишет на телефоне Gemini Nano. Без рекламы и аккаунта.",
+      "url": "https://pix-kit.com/ru/privacy/wakaru.html"
+    },
+    "uk": {
+      "title": "Wakaru",
+      "description": "Wakaru навчає за програмою японської початкової школи (кандзі, математика, природознавство та інше) на рівні вашої дитини й підлаштовується під кожну відповідь. Доброзичливі виправлення пише на телефоні Gemini Nano. Без реклами й облікового запису.",
+      "url": "https://pix-kit.com/uk/privacy/wakaru.html"
+    }
+  },
+  "availableLanguages": [
+    "en",
+    "fr",
+    "ja"
+  ]
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.7 - 2026-12-18
+
+- The applications carousel shows Wakaru, Pix-kit's app that teaches the Japanese primary
+  school curriculum, in all 19 languages: its Google Play feature graphic (French and Japanese
+  versions on those pages), a description that mentions the kind corrections written on the
+  phone by Gemini Nano, and its languages (English, French, Japanese). Wakaru is not on Google
+  Play yet, so its card links to its privacy policy on pix-kit.com in the page's language, under
+  a « Privacy policy » label, instead of « Discover ».
+- Cards accept `linkKind: privacy`; any other unknown link kind is rejected at build time.
+
 ## 1.0.6 - 2026-12-18
 
 - The Scribosaurus card of the applications carousel shows the app's current Google Play
