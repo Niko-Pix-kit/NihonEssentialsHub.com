@@ -38,7 +38,7 @@ async function current(section) {
 async function changed(page, selector, from) {
   await page.waitForFunction(({selector, from}) => Number(document.querySelector(selector)
     .querySelector('.carousel-position').textContent.match(/\d+/)[0]) - 1 !== from,
-    {selector, from}, {timeout: 3500});
+    {selector, from}, {timeout: 4500});
 }
 
 async function checkHover(page, selector) {
@@ -52,7 +52,7 @@ async function checkHover(page, selector) {
   await aligned(page, selector, index);
   await section.locator('.catalog-slide:not([data-carousel-clone]) .catalog-image').nth(index).hover();
   const before = await section.locator('.carousel-track').evaluate(track => track.scrollLeft);
-  await page.waitForTimeout(2200);
+  await page.waitForTimeout(6200);
   assert.equal(await current(section), index, `${selector}: mouse hover must pause beyond two ticks`);
   const after = await section.locator('.carousel-track').evaluate(track => track.scrollLeft);
   assert.ok(Math.abs(after - before) < 2, `${selector}: hovered card must remain aligned`);
@@ -89,7 +89,7 @@ async function check(browserType, viewport, base, rtl = false) {
     await section.scrollIntoViewIfNeeded();
     await page.waitForFunction(selector => document.querySelector(selector).querySelectorAll('[data-carousel-clone]').length === 2, selector);
     const total = await section.locator('.catalog-slide:not([data-carousel-clone])').count();
-    assert.equal(await section.getAttribute('data-carousel-autoplay'), '1000');
+    assert.equal(await section.getAttribute('data-carousel-autoplay'), '3000');
     const toggle = section.locator('[data-carousel-toggle]'), next = section.locator('[data-carousel-next]');
     await activate(toggle);
     await page.waitForTimeout(700);
@@ -149,7 +149,7 @@ async function check(browserType, viewport, base, rtl = false) {
     assert.deepEqual(errors, [], 'no browser runtime errors');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     assert.equal(overflow, false, 'mobile/desktop document must not overflow horizontally');
-    console.log(`PASS ${browserType.name()} ${viewport.width}x${viewport.height}${rtl ? ' RTL' : ''}: ${touch ? 'touch resume' : 'products/apps/books immediate hover exit after wheel'}, arrow-only ten-second delay, prompt playback controls, one-second idle cadence, retained click focus, forward wrap, stable document, inert copies`);
+    console.log(`PASS ${browserType.name()} ${viewport.width}x${viewport.height}${rtl ? ' RTL' : ''}: ${touch ? 'touch resume' : 'products/apps/books immediate hover exit after wheel'}, arrow-only ten-second delay, prompt playback controls, three-second idle cadence, retained click focus, forward wrap, stable document, inert copies`);
     await context.close();
   } catch (error) {
     if (page && process.env.BROWSER_TEST_ARTIFACTS) {

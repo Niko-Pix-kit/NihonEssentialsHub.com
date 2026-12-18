@@ -134,19 +134,24 @@ class AppCatalogTests(unittest.TestCase):
                 self.assertIn('日本語', cards['pix-moments'])
 
 
-    def test_scribosaurus_card_shows_the_feature_graphic_of_each_site_language(self):
+    def test_app_cards_show_the_feature_graphic_of_each_site_language(self):
+        # The listings' graphics carry text, so a card shows the app's own translation of its
+        # graphic wherever the app has one and English otherwise.
+        every = {locale['code'] for locale in LOCALES} - {'en'}
+        localized = {'pix-moments': every, 'scribosaurus': every, 'wakaru': {'fr', 'ja'}, 'pix-graph': set()}
         catalog = load_catalog(ROOT)
-        digests = set()
-        for locale in LOCALES:
-            code = locale['code']
-            with self.subTest(locale=code):
-                markup = render_carousels(catalog, LABELS[code], code, base='', locale_meta=LOCALES)
-                image = re.search(r'data-catalog-id="scribosaurus".*?<img src="([^"]+)"', markup)[1]
-                expected = 'scribosaurus.webp' if code == 'en' else f'scribosaurus/{code}.webp'
-                self.assertEqual(image, 'assets/catalog/applications/' + expected)
-                digests.add(hashlib.sha256((ROOT / image).read_bytes()).hexdigest())
-        # The listing's graphic carries text, so each language shows its own translated file.
-        self.assertEqual(len(digests), len(LOCALES))
+        self.assertEqual(set(localized), {app['id'] for app in catalog['applications']})
+        for app, codes in localized.items():
+            digests = set()
+            for locale in LOCALES:
+                code = locale['code']
+                with self.subTest(app=app, locale=code):
+                    markup = render_carousels(catalog, LABELS[code], code, base='', locale_meta=LOCALES)
+                    image = re.search(rf'data-catalog-id="{app}".*?<img src="([^"]+)"', markup)[1]
+                    expected = f'{app}/{code}.webp' if code in codes else f'{app}.webp'
+                    self.assertEqual(image, 'assets/catalog/applications/' + expected)
+                    digests.add(hashlib.sha256((ROOT / image).read_bytes()).hexdigest())
+            self.assertEqual(len(digests), len(codes) + 1, app)
 
     def test_wakaru_card_links_to_google_play_and_its_privacy_policy_in_each_site_language(self):
         catalog = load_catalog(ROOT)
@@ -168,10 +173,6 @@ class AppCatalogTests(unittest.TestCase):
                 # with both storage services named.
                 self.assertIn('Dropbox', CardText(card).text)
                 self.assertIn('Google', CardText(card).text.split('Gemini Nano', 1)[1])
-                expected = f'wakaru/{code}.webp' if code in ('fr', 'ja') else 'wakaru.webp'
-                image = re.search(r'<img src="([^"]+)"', card)[1]
-                self.assertEqual(image, 'assets/catalog/applications/' + expected)
-                self.assertTrue((ROOT / image).is_file())
 
     def test_every_site_language_has_the_official_google_play_badge(self):
         badges = json.loads((ROOT / 'data/catalog/google-play-badges.json').read_text())['badges']

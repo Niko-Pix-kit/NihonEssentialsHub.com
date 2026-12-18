@@ -11,6 +11,8 @@ CATEGORIES = ('products', 'applications', 'books')
 # What a card's link opens: the item's own page, a store search, an app's Google Play listing
 # (shown as the official badge), or (for an app not yet in a store) its privacy policy.
 LINK_KINDS = ('product', 'search', 'store', 'privacy')
+# Time each carousel shows a slide before advancing on its own, in milliseconds.
+AUTOPLAY_INTERVAL_MS = 3000
 BADGE_FOLDER = 'assets/catalog/badges/google-play'
 GOOGLE_PLAY_BADGES = json.loads((Path(__file__).resolve().parents[1] / 'data/catalog/google-play-badges.json')
                                 .read_text(encoding='utf-8'))['badges']
@@ -201,5 +203,5 @@ def render_carousels(catalog, labels, lang, base='./', author_url='', locale_met
         if len(cards) > 1:
             controls = f'''<div class="carousel-controls" hidden><span class="carousel-position" aria-live="polite" aria-atomic="true" data-position-template="{esc(labels['position'])}">{esc(labels['position'].format(current=1, total=len(cards)))}</span><button type="button" data-carousel-prev aria-label="{esc(labels['previous'])}" aria-controls="{track_id}"><span aria-hidden="true">←</span></button><button type="button" data-carousel-toggle aria-label="{esc(labels['pause'])}" data-pause-label="{esc(labels['pause'])}" data-play-label="{esc(labels['play'])}" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button type="button" data-carousel-next aria-label="{esc(labels['next'])}" aria-controls="{track_id}"><span aria-hidden="true">→</span></button></div>'''
         content = f'<div id="{track_id}" class="carousel-track" tabindex="0">{"".join(slides)}</div>' if cards else f'<div class="catalog-empty"><p>{esc(labels["emptyBooks"])}</p><a class="external-link" href="{esc(author_url)}" target="_blank" rel="noopener noreferrer">{esc(labels["authorLink"])}<span aria-hidden="true">↗</span></a></div>'
-        sections.append(f'''<section class="catalog-section catalog-{category}" id="latest-{category}" aria-labelledby="{title_id}" data-carousel data-carousel-autoplay="1000"><div class="container"><div class="catalog-heading"><div class="section-heading"><p class="eyebrow">{esc(copy['eyebrow'])}</p><h2 id="{title_id}">{esc(copy['title'])}</h2><p>{esc(copy['description'])}</p></div>{controls}</div>{content}</div></section>''')
+        sections.append(f'''<section class="catalog-section catalog-{category}" id="latest-{category}" aria-labelledby="{title_id}" data-carousel data-carousel-autoplay="{AUTOPLAY_INTERVAL_MS}"><div class="container"><div class="catalog-heading"><div class="section-heading"><p class="eyebrow">{esc(copy['eyebrow'])}</p><h2 id="{title_id}">{esc(copy['title'])}</h2><p>{esc(copy['description'])}</p></div>{controls}</div>{content}</div></section>''')
     return '\n'.join(sections)

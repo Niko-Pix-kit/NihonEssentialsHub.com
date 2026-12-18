@@ -9,7 +9,7 @@ document.querySelectorAll('[data-carousel]').forEach(section => {
   const next = controls.querySelector('[data-carousel-next]');
   const position = controls.querySelector('.carousel-position');
   const toggle = controls.querySelector('[data-carousel-toggle]');
-  const autoplayDelay = Number(section.dataset.carouselAutoplay) || 1000;
+  const autoplayDelay = Number(section.dataset.carouselAutoplay) || 3000;
   const arrowDelay = 10000;
   const rtl = getComputedStyle(track).direction === 'rtl';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

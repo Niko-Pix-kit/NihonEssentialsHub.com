@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.10 - 2026-12-18
+
+- Every carousel (products, applications, books) shows each slide for three seconds instead of
+  one: `AUTOPLAY_INTERVAL_MS` in `scripts/catalog.py` sets `data-carousel-autoplay`, and the
+  script's own fallback is also 3000 ms.
+- App cards show each app's current Google Play feature graphic in the page's language, taken
+  from the apps' store assets: Pix-Moments (new graphic with its subtitle) and Scribosaurus in
+  all 19 languages, Wakaru in English, French and Japanese, Pix-Graph in English only (the app
+  has no translated graphic). Other languages show the English graphic.
+- One table-driven test checks the graphic of every app card in every site language.
+
 ## 1.0.9 - 2026-12-18
 
 - The Wakaru card names Dropbox and Google Drive equally in all 19 languages: daily, weekly or

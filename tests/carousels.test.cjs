@@ -43,7 +43,7 @@ class Element {
   }
 }
 
-function fixture({rtl = false, reduced = false, count = 3} = {}) {
+function fixture({rtl = false, reduced = false, count = 3, autoplay = '1000'} = {}) {
   const gallery = new Element(), track = new Element(), previous = new Element();
   const next = new Element(), status = new Element(), controls = new Element();
   const toggle = new Element(), icon = new Element(), document = new Element();
@@ -53,7 +53,7 @@ function fixture({rtl = false, reduced = false, count = 3} = {}) {
   status.dataset.positionTemplate = '{current} / {total}';
   toggle.dataset = {pauseLabel: 'Pause slideshow', playLabel: 'Resume slideshow'};
   toggle.selectors = {span: icon};
-  gallery.dataset.carouselAutoplay = '1000';
+  if (autoplay !== null) gallery.dataset.carouselAutoplay = autoplay;
   track.clientWidth = 300;
   let scrollLeft = 0;
   Object.defineProperty(track, 'scrollLeft', {get: () => scrollLeft, set(value) {
@@ -203,6 +203,12 @@ test('manual navigation works during hover and click focus does not block exit r
   assert.equal(env.status.textContent, '2 / 3');
   env.advance(1);
   assert.equal(env.status.textContent, '3 / 3');
+});
+
+test('without an autoplay attribute the cadence is three seconds', () => {
+  const env = fixture({autoplay: null}); env.advance(2999); assert.equal(env.status.textContent, '1 / 3');
+  env.advance(1); assert.equal(env.status.textContent, '2 / 3');
+  env.advance(3000); assert.equal(env.status.textContent, '3 / 3');
 });
 
 test('hover during a transition survives settle and observer notifications', () => {

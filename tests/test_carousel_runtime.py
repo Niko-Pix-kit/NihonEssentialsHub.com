@@ -35,7 +35,7 @@ class CarouselRuntimeTests(unittest.TestCase):
                     self.assertEqual(button['aria-label'], strings['pause'])
                     self.assertEqual(button['data-pause-label'], strings['pause'])
                     self.assertEqual(button['data-play-label'], strings['play'])
-                self.assertTrue(all(s['data-carousel-autoplay'] == '1000' for s in parsed.sections))
+                self.assertTrue(all(s['data-carousel-autoplay'] == '3000' for s in parsed.sections))
 
     def test_carousel_behavior(self):
         node = shutil.which('node')
