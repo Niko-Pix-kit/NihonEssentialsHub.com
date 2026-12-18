@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.11 - 2026-12-18
+
+- The Wakaru card shows the app's corrected Google Play feature graphic: « Developed with a
+  doctor of science » (French « Conçue avec un docteur en sciences », Japanese
+  「博士と協力して開発」), in English for every language but French and Japanese.
+- Catalog card images are addressed by their content (`?v=` and the start of their SHA-256),
+  so a replaced image is never shown from a browser's cache under its old address.
+
 ## 1.0.10 - 2026-12-18
 
 - Every carousel (products, applications, books) shows each slide for three seconds instead of

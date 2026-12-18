@@ -204,7 +204,7 @@ class HomepageBuildTests(unittest.TestCase):
                 with self.subTest(locale=code, book=book['id']):
                     self.assertIn(expected['title'], section['text'])
                     self.assertIn(expected.get('url', book.get('url')), section['links'])
-                    self.assertTrue(any(image.endswith(expected.get('image', book.get('image'))) for image in section['images']))
+                    self.assertTrue(any(image.split('?')[0].endswith(expected.get('image', book.get('image'))) for image in section['images']))
 
 
 if __name__ == '__main__':

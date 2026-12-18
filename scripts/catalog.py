@@ -3,6 +3,7 @@ from html import escape
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+import hashlib
 import json
 import math
 import re
@@ -114,7 +115,11 @@ def load_catalog(root):
                         if not isinstance(variant.get(field), str) or not variant[field].strip():
                             raise ValueError(f'{locale}: missing {field}')
                     safe_url(variant.get('url', item.get('url')))
-                    safe_url(variant.get('image', item.get('image')), root, image=True)
+                    image = safe_url(variant.get('image', item.get('image')), root, image=True)
+                    if not image.startswith('https://'):
+                        # A replaced image gets a new address, so browsers never keep showing the old one.
+                        digests = item.setdefault('imageDigests', {})
+                        digests[image] = hashlib.sha256((root / image).read_bytes()).hexdigest()[:12]
                     if 'privacyUrl' in variant or 'privacyUrl' in item:
                         safe_url(variant.get('privacyUrl', item.get('privacyUrl')))
                     if variant.get('linkKind', item.get('linkKind', 'product')) not in LINK_KINDS:
@@ -192,7 +197,7 @@ def render_carousels(catalog, labels, lang, base='./', author_url='', locale_met
         for index, card in enumerate(cards):
             image = card['image']
             if not image.startswith('https://'):
-                image = base + image
+                image = f"{base}{image}?v={card['imageDigests'][image]}"
             position = labels['position'].format(current=index + 1, total=len(cards))
             fallback = category == 'books' and card['editionLocale'] == 'en' and lang != 'en'
             language_note = f'<p class="catalog-edition">{esc(labels["englishEdition"])}</p>' if fallback else ''

@@ -147,10 +147,12 @@ class AppCatalogTests(unittest.TestCase):
                 code = locale['code']
                 with self.subTest(app=app, locale=code):
                     markup = render_carousels(catalog, LABELS[code], code, base='', locale_meta=LOCALES)
-                    image = re.search(rf'data-catalog-id="{app}".*?<img src="([^"]+)"', markup)[1]
+                    image, digest = re.search(rf'data-catalog-id="{app}".*?<img src="([^"?]+)\?v=([0-9a-f]{{12}})"', markup).groups()
                     expected = f'{app}/{code}.webp' if code in codes else f'{app}.webp'
                     self.assertEqual(image, 'assets/catalog/applications/' + expected)
-                    digests.add(hashlib.sha256((ROOT / image).read_bytes()).hexdigest())
+                    content = hashlib.sha256((ROOT / image).read_bytes()).hexdigest()
+                    self.assertEqual(digest, content[:12], 'the address changes with the image')
+                    digests.add(content)
             self.assertEqual(len(digests), len(codes) + 1, app)
 
     def test_wakaru_card_links_to_google_play_and_its_privacy_policy_in_each_site_language(self):
