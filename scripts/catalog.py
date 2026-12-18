@@ -97,6 +97,9 @@ def load_catalog(root):
                 seen.add(identifier)
                 if not isinstance(item.get('order', 100), (int, float)) or isinstance(item.get('order'), bool) or not math.isfinite(item.get('order', 100)):
                     raise ValueError('order must be a number')
+                if category == 'applications' and 'publishedAt' not in item:
+                    # Applications are listed newest first: a missing date would hide a new app at the end.
+                    raise ValueError('publishedAt is required for applications')
                 if 'publishedAt' in item:
                     if not isinstance(item['publishedAt'], str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', item['publishedAt']):
                         raise ValueError('publishedAt must be an ISO date (YYYY-MM-DD)')
@@ -130,8 +133,7 @@ def load_catalog(root):
         def sort_key(item):
             editorial = (item.get('order', 100), item['id'])
             if category == 'applications':
-                published = item.get('publishedAt')
-                return (not bool(published), -date.fromisoformat(published).toordinal() if published else 0, *editorial)
+                return (-date.fromisoformat(item['publishedAt']).toordinal(), *editorial)
             return editorial
         catalog[category] = sorted(items, key=sort_key)
     return catalog

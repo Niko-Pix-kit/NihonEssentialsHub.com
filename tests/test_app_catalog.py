@@ -51,7 +51,7 @@ class AppCatalogTests(unittest.TestCase):
 
     def app(self, identifier, **fields):
         return {
-            'id': identifier, 'order': 100,
+            'id': identifier, 'order': 100, 'publishedAt': '2026-01-01',
             'url': 'https://example.com/app',
             'image': 'https://example.com/cover.webp',
             'locales': {'en': {'title': identifier, 'description': 'Fixture description.'}},
@@ -63,18 +63,24 @@ class AppCatalogTests(unittest.TestCase):
         path.write_text(json.dumps(item), encoding='utf-8')
         return path
 
-    def test_latest_release_wins_over_editorial_order_and_undated_apps_follow(self):
+    def test_latest_release_wins_over_editorial_order(self):
         records = [
             self.app('older', order=1, publishedAt='2026-06-26'),
             self.app('newer-b', order=20, publishedAt='2026-09-28'),
             self.app('newer-a', order=10, publishedAt='2026-09-28'),
-            self.app('undated-b', order=2),
-            self.app('undated-a', order=1),
+            self.app('newest', order=99, publishedAt='2026-12-18'),
         ]
         for item in records:
             self.write(item)
         actual = [item['id'] for item in load_catalog(self.root)['applications']]
-        self.assertEqual(actual, ['newer-a', 'newer-b', 'older', 'undated-a', 'undated-b'])
+        self.assertEqual(actual, ['newest', 'newer-a', 'newer-b', 'older'])
+
+    def test_an_application_without_release_date_fails_instead_of_being_listed_last(self):
+        undated = self.app('undated')
+        del undated['publishedAt']
+        self.write(undated)
+        with self.assertRaisesRegex(ValueError, 'publishedAt is required'):
+            load_catalog(self.root)
 
     def test_bad_release_dates_fail_instead_of_silently_changing_the_order(self):
         invalid = ['2026-02-30', '2026-13-01', '2026-9-8', '28/09/2026',

@@ -68,7 +68,7 @@ class CatalogContentTests(unittest.TestCase):
         return path
 
     def app(self, identifier, order=100, title='Fixture'):
-        return {'id': identifier, 'order': order, 'brand': 'Fixture',
+        return {'id': identifier, 'order': order, 'brand': 'Fixture', 'publishedAt': '2026-01-01',
                 'url': 'https://example.com/app?x=1&y=2',
                 'image': 'assets/catalog/applications/fixture.webp',
                 'locales': {'en': {'title': title, 'description': 'A descriptive fixture.'}}}

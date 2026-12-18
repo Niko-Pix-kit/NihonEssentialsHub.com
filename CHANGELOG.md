@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.13 - 2026-12-19
+
+- Applications are listed newest first in every language: Wakaru (added 2026-12-18) now leads
+  the carousel, followed by Scribosaurus, Pix Moments and Pix Graph.
+- Every application card must carry its `publishedAt` date; a card without one stops the build
+  instead of being listed last.
+
 ## 1.0.12 - 2026-12-19
 
 - The Wakaru card shows the app's feature graphic with its final badge: « Designed with the
