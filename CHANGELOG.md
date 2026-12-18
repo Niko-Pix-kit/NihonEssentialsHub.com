@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.12 - 2026-12-19
+
+- The Wakaru card shows the app's feature graphic with its final badge: « Designed with the
+  expertise of a PhD scientist » (French « Conçu avec l’expertise d’un docteur en sciences »,
+  Japanese 「理学博士の知見を活かして開発」), in English for every language but French and
+  Japanese.
+
 ## 1.0.11 - 2026-12-18
 
 - The Wakaru card shows the app's corrected Google Play feature graphic: « Developed with a
