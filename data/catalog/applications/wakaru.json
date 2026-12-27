@@ -1,0 +1,131 @@
+{
+  "id": "wakaru",
+  "order": 40,
+  "publishedAt": "2026-12-18",
+  "brand": "Pix-kit",
+  "image": "assets/catalog/applications/wakaru.webp",
+  "url": "https://pix-kit.com/apps/wakaru/",
+  "privacyUrl": "https://pix-kit.com/privacy/wakaru.html",
+  "locales": {
+    "fr": {
+      "title": "Wakaru",
+      "description": "Wakaru aide votre enfant à rattraper son retard, en parallèle de l’école au Japon : plus d’exercices là où il bloque, sans abandonner aucune matière. Apprendre devient un jeu, et les rapports vous montrent ses points forts et ses lacunes. Du CP à la terminale.",
+      "url": "https://pix-kit.com/fr/apps/wakaru/",
+      "image": "assets/catalog/applications/wakaru/fr.webp",
+      "privacyUrl": "https://pix-kit.com/fr/privacy/wakaru.html"
+    },
+    "ja": {
+      "title": "Wakaru",
+      "description": "Wakaru は、日本の学校の勉強と並行して、遅れを取り戻すための学習アプリです。つまずいている教科を多めに練習し、ほかの教科も続けます。ゲーム感覚で楽しく学べて、得意も苦手もレポートでわかります。小学1年生から高校3年生まで。",
+      "url": "https://pix-kit.com/ja/apps/wakaru/",
+      "image": "assets/catalog/applications/wakaru/ja.webp",
+      "privacyUrl": "https://pix-kit.com/ja/privacy/wakaru.html"
+    },
+    "zh-tw": {
+      "title": "Wakaru",
+      "description": "Wakaru 幫助孩子在日本學校學習的同時補上落後的進度：哪裡卡住就多練哪裡，也不放棄任何科目。學習變成遊戲，報告讓您看清孩子的強項和弱點。從小學一年級到高中畢業。",
+      "url": "https://pix-kit.com/zh-tw/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/zh-tw/privacy/wakaru.html"
+    },
+    "nl": {
+      "title": "Wakaru",
+      "description": "Wakaru helpt je kind de achterstand in te halen, naast school in Japan: meer oefening waar het vastloopt, zonder een vak te laten vallen. Leren wordt een spel en rapporten tonen je de sterke punten en hiaten. Van leerjaar 1 tot het einde van de middelbare school.",
+      "url": "https://pix-kit.com/nl/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/nl/privacy/wakaru.html"
+    },
+    "pt-br": {
+      "title": "Wakaru",
+      "description": "O Wakaru ajuda seu filho a recuperar o atraso, em paralelo à escola no Japão: mais exercícios onde ele trava, sem abandonar nenhuma matéria. Aprender vira um jogo, e os relatórios mostram os pontos fortes e as lacunas. Do 1º ano ao fim do ensino médio.",
+      "url": "https://pix-kit.com/pt-br/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/pt-br/privacy/wakaru.html"
+    },
+    "zh-cn": {
+      "title": "Wakaru",
+      "description": "Wakaru 帮助孩子在日本学校学习的同时补上落下的功课：哪里卡住就多练哪里，也不放弃任何科目。学习变成游戏，报告让您看清孩子的强项和薄弱之处。从小学一年级到高中毕业。",
+      "url": "https://pix-kit.com/zh-cn/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/zh-cn/privacy/wakaru.html"
+    },
+    "pt": {
+      "title": "Wakaru",
+      "description": "O Wakaru ajuda o seu filho a recuperar o atraso, a par da escola no Japão: mais exercícios onde bloqueia, sem abandonar nenhuma disciplina. Aprender torna-se um jogo e os relatórios mostram-lhe os pontos fortes e as lacunas. Do 1.º ano ao fim do secundário.",
+      "url": "https://pix-kit.com/pt/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/pt/privacy/wakaru.html"
+    },
+    "es": {
+      "title": "Wakaru",
+      "description": "Wakaru ayuda a tu hijo a ponerse al día, en paralelo a la escuela en Japón: más ejercicios donde se atasca, sin abandonar ninguna materia. Aprender se convierte en un juego, y los informes te muestran sus puntos fuertes y sus lagunas. Desde 1.º de primaria hasta el final del bachillerato.",
+      "url": "https://pix-kit.com/es/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/es/privacy/wakaru.html"
+    },
+    "de": {
+      "title": "Wakaru",
+      "description": "Wakaru hilft Ihrem Kind, neben der Schule in Japan aufzuholen: mehr Übung dort, wo es nicht weiterkommt, ohne ein Fach wegzulassen. Lernen wird zum Spiel, und Berichte zeigen Ihnen Stärken und Lücken. Von der 1. Klasse bis zum Ende der Oberschule.",
+      "url": "https://pix-kit.com/de/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/de/privacy/wakaru.html"
+    },
+    "tr": {
+      "title": "Wakaru",
+      "description": "Wakaru, Japonya’daki okulun yanında çocuğunuzun geri kaldığı konuları yakalamasına yardımcı olur: Takıldığı yerde daha çok alıştırma, hiçbir ders bırakılmadan. Öğrenmek oyuna dönüşür; raporlar güçlü yanlarını ve eksiklerini gösterir. 1. sınıftan lisenin sonuna kadar.",
+      "url": "https://pix-kit.com/tr/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/tr/privacy/wakaru.html"
+    },
+    "id": {
+      "title": "Wakaru",
+      "description": "Wakaru membantu anak Anda mengejar ketertinggalan, mendampingi sekolah di Jepang: lebih banyak latihan di bagian yang sulit, tanpa meninggalkan mata pelajaran apa pun. Belajar menjadi permainan, dan laporan menunjukkan kekuatan serta kekurangannya. Dari kelas 1 SD hingga akhir SMA.",
+      "url": "https://pix-kit.com/id/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/id/privacy/wakaru.html"
+    },
+    "pl": {
+      "title": "Wakaru",
+      "description": "Wakaru pomaga dziecku nadrobić zaległości, równolegle do szkoły w Japonii: więcej ćwiczeń tam, gdzie utknęło, bez porzucania żadnego przedmiotu. Nauka staje się grą, a raporty pokazują mocne strony i luki. Od 1. klasy podstawówki do końca liceum.",
+      "url": "https://pix-kit.com/pl/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/pl/privacy/wakaru.html"
+    },
+    "en": {
+      "title": "Wakaru",
+      "description": "Wakaru helps your child catch up, alongside school in Japan: more practice where they are stuck, and no subject dropped. Learning becomes a game, and reports show you their strengths and gaps. From 1st grade to the end of high school.",
+      "privacyUrl": "https://pix-kit.com/privacy/wakaru.html"
+    },
+    "ko": {
+      "title": "Wakaru",
+      "description": "Wakaru는 아이가 일본 학교 공부와 병행하며 뒤처진 부분을 따라잡도록 돕습니다. 막히는 곳을 더 많이 연습하고, 어떤 과목도 빠뜨리지 않습니다. 공부가 놀이가 되고, 리포트로 강점과 부족한 부분을 볼 수 있습니다. 초등학교 1학년부터 고등학교 졸업까지.",
+      "url": "https://pix-kit.com/ko/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/ko/privacy/wakaru.html"
+    },
+    "it": {
+      "title": "Wakaru",
+      "description": "Wakaru aiuta tuo figlio a recuperare, accanto alla scuola in Giappone: più esercizi dove si blocca, senza abbandonare nessuna materia. Imparare diventa un gioco e i report ti mostrano punti di forza e lacune. Dalla 1ª classe della primaria alla fine delle superiori.",
+      "url": "https://pix-kit.com/it/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/it/privacy/wakaru.html"
+    },
+    "hi": {
+      "title": "Wakaru",
+      "description": "Wakaru जापान में स्कूल के साथ-साथ आपके बच्चे को पिछड़ी पढ़ाई पूरी करने में मदद करता है: जहाँ वह अटकता है वहाँ ज़्यादा अभ्यास, और कोई विषय नहीं छूटता। सीखना खेल बन जाता है, और रिपोर्ट आपको उसकी खूबियाँ और कमियाँ दिखाती हैं। कक्षा 1 से हाई स्कूल के अंत तक।",
+      "url": "https://pix-kit.com/hi/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/hi/privacy/wakaru.html"
+    },
+    "ar": {
+      "title": "Wakaru",
+      "description": "يساعد Wakaru طفلك على تعويض ما فاته، إلى جانب المدرسة في اليابان: تمارين أكثر حيث يتعثّر، من دون ترك أي مادة. يصبح التعلّم لعبة، وتُظهر لك التقارير نقاط قوّته وثغراته. من الصف الأول حتى نهاية المرحلة الثانوية.",
+      "url": "https://pix-kit.com/ar/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/ar/privacy/wakaru.html"
+    },
+    "ru": {
+      "title": "Wakaru",
+      "description": "Wakaru помогает ребёнку наверстать отставание параллельно со школой в Японии: больше упражнений там, где трудно, и ни один предмет не заброшен. Учёба становится игрой, а отчёты показывают сильные стороны и пробелы. С 1 класса до конца старшей школы.",
+      "url": "https://pix-kit.com/ru/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/ru/privacy/wakaru.html"
+    },
+    "uk": {
+      "title": "Wakaru",
+      "description": "Wakaru допомагає дитині надолужити відставання паралельно зі школою в Японії: більше вправ там, де важко, і жоден предмет не покинуто. Навчання стає грою, а звіти показують сильні сторони й прогалини. З 1-го класу до кінця старшої школи.",
+      "url": "https://pix-kit.com/uk/apps/wakaru/",
+      "privacyUrl": "https://pix-kit.com/uk/privacy/wakaru.html"
+    }
+  },
+  "availableLanguages": [
+    "en",
+    "fr",
+    "ja"
+  ]
+}

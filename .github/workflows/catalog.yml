@@ -1,0 +1,46 @@
+name: Build and publish pages
+
+# Tests and lint run only on the maintainer's computer before a push to main; this workflow
+# only regenerates the localized pages from their content files and publishes them.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'VERSION'
+      - 'data/**'
+      - 'assets/**'
+      - 'scripts/**'
+      - '.github/workflows/catalog.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Generate localized pages
+        run: python3 scripts/build.py
+      - name: Publish generated pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- index.html ':(glob)**/index.html' sitemap.xml 404.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'Pix-kit'
+            git config user.email 'niko@pix-kit.com'
+            git commit -m 'Generate localized catalog pages'
+            git push origin HEAD:main
+            # A GITHUB_TOKEN push does not trigger Pages automatically.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
